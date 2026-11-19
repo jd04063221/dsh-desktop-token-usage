@@ -1596,6 +1596,14 @@ body:not([data-ds-dark-theme]) .dtu-root{color-scheme:light}
 .dtu-head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--dsw-alias-bg-base);border-bottom:1px solid var(--dsw-alias-border-l1)}
 .dtu-title{font-size:15px;font-weight:600}
 .dtu-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dtu-rows:hover .dtu-row:not(:hover) {
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+.dtu-row {
+  transition: opacity 0.2s;
+}
+
 .dtu-group{display:flex;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden}
 .dtu-chip{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;padding:5px 10px;cursor:pointer;white-space:nowrap}
 .dtu-chip+.dtu-chip{border-left:1px solid var(--dsw-alias-border-l1)}
