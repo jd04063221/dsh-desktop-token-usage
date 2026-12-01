@@ -21,6 +21,22 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   der Zeitachse von links nach rechts —, was keine der zehn ausgelieferten Sprachen erfordert. Siehe
   [das Design](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.8] - 2026-12-01
+
+### Hinzugefügt
+
+- **Zeilenfokus in der Modellaufschlüsselung**: Beim Überfahren einer Zeile blenden alle anderen auf
+  30 % Deckkraft ab, sodass ein Modell samt Balken gegen die Tabelle statt in ihr gelesen wird. Es ist
+  eine einzelne CSS-Regel über den vorhandenen Zeilen, ohne zusätzliche Renderarbeit.
+
+### Geändert
+
+- **Eine einzige Bucket-Anzahl**: `lib/session-usage.js` exportiert jetzt `BUCKET_COUNT`; die drei
+  literalen `5` in `EMPTY()`, `addInto()` und der Bucket-Prüfung in `index.js` lesen sie. Das Verhalten
+  bleibt gleich, ein weiterer oder entfallender Bucket ist eine Zeile.
+- **CI**: Die CodeQL-Actions `init` / `analyze` springen auf v4.39.5, weiterhin an vollständige
+  Commit-SHAs gepinnt.
+
 ## [0.1.7] - 2026-10-21
 
 ### Hinzugefügt

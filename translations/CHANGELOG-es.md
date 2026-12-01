@@ -21,6 +21,22 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
   ejes, con el eje temporal de izquierda a derecha—, que ninguno de los diez idiomas incluidos requiere. Consulte
   [el diseño](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.8] - 2026-12-01
+
+### Añadido
+
+- **Foco de fila en el desglose por modelo**: al pasar el puntero sobre una fila, las demás bajan al
+  30 % de opacidad, así un modelo y sus barras se leen contra la tabla en lugar de dentro de ella. Es
+  una sola regla CSS sobre las filas que ya existen, sin trabajo de render extra.
+
+### Cambiado
+
+- **Un único número de buckets**: `lib/session-usage.js` ahora exporta `BUCKET_COUNT`, y los tres `5`
+  literales (`EMPTY()`, `addInto()` y la comprobación en `index.js`) lo leen. El comportamiento no
+  cambia; añadir o quitar un bucket es una línea.
+- **CI**: las acciones CodeQL `init` / `analyze` pasan a v4.39.5, aún ancladas a SHA de commit
+  completos.
+
 ## [0.1.7] - 2026-10-21
 
 ### Añadido

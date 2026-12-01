@@ -21,6 +21,22 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   miroir, l'axe temporel restant de gauche à droite — qu'aucune des dix langues livrées ne demande. Voir
   [la conception](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.8] - 2026-12-01
+
+### Ajouté
+
+- **Focus de ligne dans la répartition par modèle** : survoler une ligne estompe toutes les autres à
+  30 % d'opacité, pour lire un modèle et ses barres face au tableau plutôt qu'à l'intérieur. Ce n'est
+  qu'une règle CSS posée sur les lignes existantes, sans travail de rendu supplémentaire.
+
+### Modifié
+
+- **Un seul compte de buckets** : `lib/session-usage.js` exporte désormais `BUCKET_COUNT`, et les trois
+  `5` littéraux (`EMPTY()`, `addInto()` et la vérification dans `index.js`) le lisent. Le comportement
+  ne change pas ; ajouter ou retirer un bucket tient en une ligne.
+- **CI** : les actions CodeQL `init` / `analyze` passent en v4.39.5, toujours épinglées sur des SHA de
+  commit complets.
+
 ## [0.1.7] - 2026-10-21
 
 ### Ajouté

@@ -21,6 +21,22 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
   l'asse temporale da sinistra a destra — che nessuna delle dieci lingue pubblicate richiede. Vedi
   [la progettazione](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.8] - 2026-12-01
+
+### Aggiunto
+
+- **Messa a fuoco della riga nella ripartizione per modello**: passando sopra una riga, le altre
+  scendono al 30 % di opacità, così un modello e le sue barre si leggono contro la tabella invece che
+  dentro di essa. È una sola regola CSS sulle righe già esistenti, senza lavoro di rendering extra.
+
+### Modificato
+
+- **Un solo conteggio dei bucket**: `lib/session-usage.js` ora esporta `BUCKET_COUNT`, e i tre `5`
+  letterali (`EMPTY()`, `addInto()` e il controllo in `index.js`) lo leggono. Il comportamento non
+  cambia; aggiungere o togliere un bucket è una riga.
+- **CI**: le action CodeQL `init` / `analyze` passano a v4.39.5, sempre fissate a SHA di commit
+  completi.
+
 ## [0.1.7] - 2026-10-21
 
 ### Aggiunto

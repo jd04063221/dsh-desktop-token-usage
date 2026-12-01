@@ -21,6 +21,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the time axis left-to-right — which none of the ten shipped languages require. See
   [the design](docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.8] - 2026-12-01
+
+### Added
+
+- **Row focus on the by-model breakdown**: hovering one row fades every other row to 30% opacity, so a
+  model and its bars can be read against the table instead of inside it. It is one CSS rule layered on
+  the rows that already exist, with no extra render work.
+
+### Changed
+
+- **One bucket count**: `lib/session-usage.js` exports `BUCKET_COUNT` now, and the three literal `5`s
+  (`EMPTY()`, `addInto()`, and the bucket assertion in `index.js`) read it. Behaviour is unchanged, and
+  adding or dropping a bucket is a one-line edit.
+- **CI**: the CodeQL `init` / `analyze` actions moved to v4.39.5, still pinned to full commit SHAs.
+
 ## [0.1.7] - 2026-10-21
 
 ### Added
