@@ -22,7 +22,7 @@ import path from 'node:path'
 
 import Schema from '@deepseek-ai/schemastery'
 
-import { PLUGIN_CACHE_DIR, cardRollup, summarize } from './lib/session-usage.js'
+import { PLUGIN_CACHE_DIR, cardRollup, summarize, BUCKET_COUNT } from './lib/session-usage.js'
 
 /** npm package name, claimed by both faces: the Remote's package and the Loader row's specifier. */
 const REMOTE_PACKAGE = 'dsh-desktop-token-usage'
@@ -126,7 +126,7 @@ function parseSummary(value) {
   if (typeof value.totals !== 'object' || value.totals === null) {
     throw new TypeError('dshUsage/summary result: missing totals')
   }
-  if (!Array.isArray(value.totals.buckets) || value.totals.buckets.length !== 5) {
+  if (!Array.isArray(value.totals.buckets) || value.totals.buckets.length !== BUCKET_COUNT) {
     throw new TypeError('dshUsage/summary result: bad totals.buckets')
   }
   if (!Array.isArray(value.days) || !Array.isArray(value.models)) {
