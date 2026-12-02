@@ -12,6 +12,10 @@ docs/research/.cache/
 # 头脑风暴浏览器伴侣的临时产物
 .superpowers/
 
+# 本地预览草稿（手搓的 HTML / SSR mock，随会话产生，不进 git）
+/preview.html
+/render-mock.mjs
+
 # 编辑器 / 系统
 .DS_Store
 Thumbs.db
