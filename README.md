@@ -62,11 +62,11 @@ page in the Plugins manager carries the window spans, the grouping and the palet
 
 ## Compatibility and tested environment
 
-**Fully verified on DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2 and 0.2.1-rc.2; checked for compatibility with 0.2.0-rc.1.**
+**Fully verified on DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2 and 0.3.0-rc.1; checked for compatibility with 0.2.0-rc.1.**
 
 | Item | Tested environment |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2` and `0.2.1-rc.2` (full verification); `0.2.0-rc.1` (compatibility check) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2` and `0.3.0-rc.1` (full verification); `0.2.0-rc.1` (compatibility check) |
 | Bundled runtime | Electron 44 / Chromium 152 / Node 24.18.1 (turning the seat into a column needs `:has()`, Chrome 105+; palette theming needs `light-dark()`, Chrome 123+) |
 | Operating system | Windows 11 Pro, build 26200, AMD64 |
 | Node (used to run the tests) | v25.2.1, v26.7.0 |
@@ -84,13 +84,25 @@ imports (`dsh-api-remotes`, `dsh-client-ui-layout`, `dsh-client-ui-sidebar`) kee
 own development machine: activation reaching `fiberPhase: active`, the sidebar card and the dashboard issuing real
 Remote calls (`calls.json`), and the windows in `boot.json` matching the profile.
 
-This plugin declares **no** `@deepseek-ai/dsh*` peer dependency, and that is what DSH actually validates — an absent
-peer range applies no version constraint at all. `engines.dsh` is declared as `^0.1.7-rc.2 || ^0.2.0-rc.1` for humans
-only: the official documentation states plainly that declaring a range does not reject incompatible hosts.
+For `0.3.0-rc.1` the check ran against that release's own packages. [`scripts/dsh-compat.mjs`](scripts/dsh-compat.mjs)
+writes a session log with its encoders and folds it with its `tokenUsage` projection (VERDICT PASS), and every seam
+this plugin registers into was read in its shipped sources: `sidebar.footer.action` (list, `id` + `order`),
+`plugins.bundle.config` (keyed by the package name), `main` (keyed), the `ctx.remote.$mount` contribution validation,
+`layout.selectPanel` and its refusal of an unregistered panel, the locale service's `register(namespace, dictionaries)`
+form, and `configEditor.configuration()` / `edit()`. None of those contracts changed. What did change is enforcement:
+DSH evaluates a plugin's own `engines.dsh` alone and denies a row whose range does not admit the running host, so
+`^0.1.7-rc.2 || ^0.2.0-rc.1` is switched off at profile composition on `0.3.0-rc.1` even though the code runs. This
+release extends the declared range.
+
+DSH's compatibility preflight reads the plugin manifest before the row mounts. When `engines.dsh` is present it judges
+by that alone — an absent peer range is not a free pass — and a range that does not admit the running host disables the
+row (`Plugin … is incompatible with dsh …`) until an exact-version exemption is granted. `engines.dsh` is therefore
+declared as `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`: exactly the hosts this plugin was verified on. It still declares
+no `@deepseek-ai/dsh*` peer dependency.
 
 **Versions other than the table above are untested.** Earlier DSH builds may lack the `plugins.bundle.config` slot and
 the `configEditor` service this plugin uses (without them there is no config card, and configuration can only be edited
-by hand in the profile patch); builds newer than `0.2.1-rc.2` have not been verified yet.
+by hand in the profile patch); builds newer than `0.3.0-rc.1` have not been verified yet.
 
 ## What it writes to disk
 

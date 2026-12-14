@@ -64,11 +64,11 @@ página del plugin en el gestor de plugins contiene los intervalos de las ventan
 
 ## Compatibilidad y entorno probado
 
-**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2 y 0.2.1-rc.2, comprobado para compatibilidad con 0.2.0-rc.1.**
+**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2 y 0.3.0-rc.1; comprobado para compatibilidad con 0.2.0-rc.1.**
 
 | Elemento | Entorno probado |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2` y `0.2.1-rc.2` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2` y `0.3.0-rc.1` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
 | Runtime incluido | Electron 44 / Chromium 152 / Node 24.18.1 (convertir el asiento en columna necesita `:has()`, Chrome 105+; el temado de las paletas necesita `light-dark()`, Chrome 123+) |
 | Sistema operativo | Windows 11 Pro, compilación 26200, AMD64 |
 | Node (para ejecutar las pruebas) | v25.2.1, v26.7.0 |
@@ -87,13 +87,25 @@ prueba manual en `0.2.0-rc.1` informa de que el panel y las llamadas Remote func
 ejecución completa en la máquina de desarrollo de este plugin: activación hasta `fiberPhase: active`, la tarjeta y el panel
 emitiendo llamadas Remote reales (`calls.json`), y las ventanas activas en `boot.json` coincidiendo con el profile.
 
-Este plugin **no** declara ninguna dependencia peer `@deepseek-ai/dsh*`, y eso es lo que DSH realmente valida —un rango peer
-ausente no aplica ninguna restricción de versión en absoluto. `engines.dsh` se declara como `^0.1.7-rc.2 || ^0.2.0-rc.1` solo
-para los lectores humanos: la documentación oficial afirma claramente que declarar un rango no rechaza hosts incompatibles.
+Para `0.3.0-rc.1` la comprobación se ejecutó contra los paquetes de esa propia versión.
+[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) escribe un registro de sesión con sus codificadores y lo pliega con su
+proyección `tokenUsage` (VERDICT PASS), y cada interfaz en la que se registra este plugin se leyó en sus fuentes publicadas:
+`sidebar.footer.action` (lista, `id` + `order`), `plugins.bundle.config` (indexado por el nombre del paquete), `main`
+(indexado), la validación de contribuciones de `ctx.remote.$mount`, `layout.selectPanel` y su rechazo de un panel no
+registrado, la forma `register(namespace, dictionaries)` del servicio de locale, y `configEditor.configuration()` / `edit()`.
+Ninguno de esos contratos cambió. Lo que sí cambió es cómo se aplica: DSH evalúa únicamente el `engines.dsh` propio del plugin
+y deniega una fila cuyo rango no admita el host en ejecución, de modo que `^0.1.7-rc.2 || ^0.2.0-rc.1` queda desactivado en
+la composición del profile sobre `0.3.0-rc.1` aunque el código funcione. Esta versión amplía el rango declarado.
+
+La comprobación previa de compatibilidad de DSH lee el manifiesto del plugin antes de que se monte la fila. Cuando
+`engines.dsh` está presente juzga solo por él —un rango peer ausente no es un salvoconducto— y un rango que no admita el host
+en ejecución desactiva la fila (`Plugin … is incompatible with dsh …`) hasta que se conceda una exención de versión exacta.
+Por eso `engines.dsh` se declara como `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`: exactamente los hosts en los que se ha
+verificado este plugin. Sigue sin declarar ninguna dependencia peer `@deepseek-ai/dsh*`.
 
 **Las versiones distintas de las de la tabla de arriba no están probadas.** Compilaciones anteriores de DSH pueden carecer del
 slot `plugins.bundle.config` y del servicio `configEditor` que usa este plugin (sin ellos no hay tarjeta de configuración, y la
-configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.2.0-rc.2` aún no se
+configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.3.0-rc.1` aún no se
 han verificado.
 
 ## Qué escribe en el disco

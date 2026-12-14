@@ -345,7 +345,8 @@ fiber.runtime?.Config == null  → 'absent'        // 模块里没有 Config 导
 
 > **实测环境**：DSH Desktop `0.1.7-rc.2`（`@deepseek-ai/dsh-desktop@0.1.7-rc.2`）、
 > Windows 11 专业版 build 26200（AMD64）、Node v25.2.1。**在真实桌面端完整跑通的是 `0.1.7-rc.2` 与 `0.2.0-rc.2`**，
-> `0.2.0-rc.1` 只做了结构核对。`engines.dsh` 是声明性字段，DSH 目前不强制它。
+> `0.2.0-rc.1` 只做了结构核对。`engines.dsh` 在当时是声明性字段、DSH 不强制它；**自 `0.3.0-rc.1` 起它会单独决定**：
+> 范围不接纳运行版本的行会在 profile 组装时被禁用（即 0.1.9 修的这个问题）。
 >
 > `0.2.1-alpha.1` 是**源码级核对，不是在 0.2.1 桌面端跑过**（本机没有该构建）。复现：
 > `node scripts/dsh-compat.mjs <node_modules/@deepseek-ai> <label>`。逐包 diff 结果：

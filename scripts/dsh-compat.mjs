@@ -5,6 +5,9 @@
  * Answers "does the next DSH still feed this plugin what it reads?" with the
  * target version's own code, not with a mock:
  *
+ *   0. asks that version's own compatibility preflight whether the plugin's
+ *      declared `engines.dsh` admits the running host — the check that silently
+ *      switched the plugin off on 0.3.0-rc.1 — when `dsh-app-boot` is installed;
  *   1. writes a session log using that version's own encoders
  *      (`encodeCurrentHeader` / `encodeCurrentEvent`, canonical generation
  *      filename, concatenated zstd frames);
@@ -59,6 +62,22 @@ process.env.DSH_HOME = home
 const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const plugin = await load(path.join(repoRoot, 'lib', 'session-usage.js'))
 const target = plugin
+
+// ---- 0. admission through the target release's own preflight ----
+// DSH reads the manifest before a row mounts and, when `engines.dsh` exists,
+// judges by that range alone. A release that refuses the range denies the row
+// at profile composition even though every line of this plugin still runs, so
+// the harness asks that release itself rather than trusting the declaration.
+const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
+let admission
+try {
+  const appBoot = await load(dir + '/dsh-app-boot/lib/index.js')
+  const runtime = appBoot.getDshRuntimeVersion()
+  const issue = appBoot.evaluatePluginCompatibility(manifest, {}, runtime)
+  admission = { runtime, range: manifest.engines?.dsh, issue }
+} catch (error) {
+  admission = { error: error?.message ?? String(error) }
+}
 const NL = String.fromCharCode(10)
 const frame = (lines) => zlib.zstdCompressSync(Buffer.from(lines.join(NL) + NL))
 const headerOf = (id, extra = {}) => JSON.stringify(sessionFormatCatalog.encodeCurrentHeader({ version: SESSION_FORMAT_VERSION, id, createdAt: Date.UTC(2026, 9, 3, 10, 0, 0), isSeeded: false, delegationDepth: 0, ...extra }, 0))
@@ -121,6 +140,14 @@ const multi = target.enumerateSessionFiles(root).filter((f) => f.includes(path.j
 const payload = target.summarize({ root, useCache: false, now: at + 86_400_000 })
 
 console.log('### ' + label + '  (SESSION_FORMAT_VERSION ' + SESSION_FORMAT_VERSION + ')')
+if (admission.error !== undefined) {
+  console.log('  admission: not checked (' + admission.error + ')')
+} else if (admission.issue === undefined) {
+  console.log('  admission: engines.dsh ' + JSON.stringify(admission.range) + ' admits dsh ' + admission.runtime + '  ok')
+} else {
+  console.log('  admission: engines.dsh ' + JSON.stringify(admission.range) + ' DENIES dsh ' + admission.runtime
+    + ' (unmet ' + JSON.stringify(admission.issue.requirements) + ')')
+}
 console.log('  fold: log written by this version\u2019s encoders (' + path.basename(foldFile) + ', ' + fs.statSync(foldFile).size + ' bytes)')
 console.log('    its  tokenUsage : ' + JSON.stringify(expected))
 console.log('    plugin buckets  : ' + JSON.stringify(mine))
@@ -129,7 +156,8 @@ console.log('  naming: ' + names.filter((n) => foundSet.has(n)).length + '/' + n
 const highest = sessionFormatLogFilename(3) + '.zstd'
 console.log('  multi-generation dir resolves to: ' + JSON.stringify(multi) + (multi.length === 1 && multi[0] === highest ? '  ok (highest wins)' : '  CHECK'))
 console.log('  subagent header: ' + (subagentOk ? 'accepted by this version\u2019s encoder; plugin surfaceCounts.subagent=' + payload.coverage.surfaces.subagent : 'not written'))
-const pass = keys.every((k) => expected[k] === mine[k]) && t.turns === 2 && names.every((n) => foundSet.has(n)) && multi.length === 1
+const admitted = admission.error !== undefined || admission.issue === undefined
+const pass = admitted && keys.every((k) => expected[k] === mine[k]) && t.turns === 2 && names.every((n) => foundSet.has(n)) && multi.length === 1
 console.log('  VERDICT: ' + (pass ? 'PASS' : 'FAIL'))
 // CI and humans must be able to branch on the result: a printed PASS with
 // exit 0 is not checkable, and a printed FAIL with exit 0 is a lie.

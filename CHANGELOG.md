@@ -21,6 +21,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the time axis left-to-right — which none of the ten shipped languages require. See
   [the design](docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.9] - 2026-12-14
+
+### Fixed
+
+- **DSH 0.3.0-rc.1 switched the plugin off at profile startup**: DSH's compatibility preflight reads the plugin
+  manifest before the row mounts and, when `engines.dsh` is present, judges by that range alone.
+  `^0.1.7-rc.2 || ^0.2.0-rc.1` does not admit `0.3.0-rc.1`, so the row was denied with
+  `Plugin dsh-desktop-token-usage@0.1.7 is incompatible with dsh 0.3.0-rc.1`. The declared range now includes
+  `^0.3.0-rc.1`; no plugin code needed to change.
+
+### Added
+
+- **DSH 0.3.0-rc.1, verified**: `scripts/dsh-compat.mjs` run against that release's own session encoders and
+  `tokenUsage` projection (VERDICT PASS), every seam this plugin registers into read in its shipped sources
+  (`sidebar.footer.action`, `plugins.bundle.config`, `main`, the `$mount` contribution validation,
+  `layout.selectPanel`, the locale service's `register`, and `configEditor.configuration()` / `edit()`) with no
+  contract change, and the new range accepted by DSH 0.3.0-rc.1's own compatibility evaluator.
+
+### Changed
+
+- **The compatibility docs are corrected**: `engines.dsh` is not advisory. DSH evaluates that range alone and denies
+  a row that falls outside it at profile composition, unless an exact-version exemption is granted.
+- **The plugin-manager metadata in all ten languages** now lists `0.3.0-rc.1` among the verified hosts.
+
 ## [0.1.8] - 2026-12-01
 
 ### Added

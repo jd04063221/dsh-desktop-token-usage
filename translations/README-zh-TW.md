@@ -53,11 +53,11 @@
 
 ## 相容性與測試環境
 
-**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2 與 0.2.1-rc.2 上完整驗證，並針對 0.2.0-rc.1 做了相容性核對。**
+**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2 與 0.3.0-rc.1 上完整驗證，並針對 0.2.0-rc.1 做了相容性核對。**
 
 | 項目 | 實測環境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2` 與 `0.2.1-rc.2`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2` 與 `0.3.0-rc.1`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
 | 內建執行環境 | Electron 44 / Chromium 152 / Node 24.18.1（把席位變成縱向列需要 `:has()`，Chrome 105+；配色主題需要 `light-dark()`，Chrome 123+） |
 | 作業系統 | Windows 11 專業版，build 26200，AMD64 |
 | Node（用來執行測試） | v25.2.1、v26.7.0 |
@@ -73,12 +73,22 @@ diff：`dsh-plugin-manager` 位元組完全一致；而在 `dsh-client-ui-sideba
 跑了完整驗證：啟用達到 `fiberPhase: active`、側邊欄卡片與中央儀表板發出真實的 Remote 呼叫（`calls.json`）、
 `boot.json` 裡生效的視窗與 profile 一致。
 
-本插件**沒有**宣告任何 `@deepseek-ai/dsh*` peer dependency，而這正是 DSH 實際校驗的東西——不宣告 peer 範圍就完全
-不施加任何版本限制。`engines.dsh` 宣告為 `^0.1.7-rc.2 || ^0.2.0-rc.1` 僅供人閱讀：官方文件明確寫著，宣告一個範圍
-並不會拒收不相容的 Host。
+針對 `0.3.0-rc.1` 的核對，是拿該版本自己的套件跑的：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs)
+用它自己的編碼器寫出工作階段記錄，再用它的 `tokenUsage` 投影折疊（VERDICT PASS）；本插件註冊進的每一處接縫，
+也都在它隨附的原始碼裡逐一讀過：`sidebar.footer.action`（list，`id` + `order`）、
+`plugins.bundle.config`（以套件名稱為鍵）、`main`（以 key 索引）、`ctx.remote.$mount` 的貢獻校驗、
+`layout.selectPanel` 及其對未註冊面板的拒絕、locale 服務的 `register(namespace, dictionaries)` 形式，以及
+`configEditor.configuration()` / `edit()`。這些契約一條都沒變。變的是執行力道：DSH 只評估插件自己的
+`engines.dsh`，範圍不接納目前執行中的 Host 時該列就會被拒掉，所以在 `0.3.0-rc.1` 上
+`^0.1.7-rc.2 || ^0.2.0-rc.1` 雖然程式碼跑得動，仍會在 profile 組裝時被關掉。本版本擴充了宣告的範圍。
+
+DSH 的相容性預檢會在該列掛載之前讀取插件清單。只要 `engines.dsh` 存在，它就只憑這一個欄位判斷——沒有宣告 peer
+範圍並不等於放行——範圍不接納目前執行中的 Host 時，該列會被停用（`Plugin … is incompatible with dsh …`），
+直到取得精確版本的豁免。因此 `engines.dsh` 宣告為 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`：
+正好是本插件驗證過的 Host。它仍然沒有宣告任何 `@deepseek-ai/dsh*` peer dependency。
 
 **上表以外的版本未經測試。** 更早的 DSH 版本可能缺少本插件使用的 `plugins.bundle.config` 槽與 `configEditor` 服務
-（缺少它們就沒有設定卡，設定只能手動編輯 profile patch）；比 `0.2.1-rc.2` 更新的版本尚未驗證。
+（缺少它們就沒有設定卡，設定只能手動編輯 profile patch）；比 `0.3.0-rc.1` 更新的版本尚未驗證。
 
 ## 寫入磁碟的內容
 

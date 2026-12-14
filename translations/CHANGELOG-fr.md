@@ -21,6 +21,31 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   miroir, l'axe temporel restant de gauche à droite — qu'aucune des dix langues livrées ne demande. Voir
   [la conception](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.9] - 2026-12-14
+
+### Corrigé
+
+- **DSH 0.3.0-rc.1 désactivait le plugin au démarrage du profile** : le pré-vol de compatibilité de DSH lit le manifeste du
+  plugin avant que la ligne ne soit montée et, lorsque `engines.dsh` est présent, juge sur cette seule plage.
+  `^0.1.7-rc.2 || ^0.2.0-rc.1` n'admet pas `0.3.0-rc.1`, la ligne a donc été refusée avec
+  `Plugin dsh-desktop-token-usage@0.1.7 is incompatible with dsh 0.3.0-rc.1`. La plage déclarée inclut désormais
+  `^0.3.0-rc.1` ; aucun code du plugin n'a eu besoin de changer.
+
+### Ajouté
+
+- **DSH 0.3.0-rc.1, vérifié** : `scripts/dsh-compat.mjs` exécuté contre les encodeurs de session et la projection
+  `tokenUsage` de cette version même (VERDICT PASS), chaque interface dans laquelle ce plugin s'enregistre relue dans ses
+  sources livrées (`sidebar.footer.action`, `plugins.bundle.config`, `main`, la validation des contributions `$mount`,
+  `layout.selectPanel`, le `register` du service de locale, et `configEditor.configuration()` / `edit()`) sans changement de
+  contrat, et la nouvelle plage acceptée par l'évaluateur de compatibilité de DSH 0.3.0-rc.1 lui-même.
+
+### Modifié
+
+- **La documentation de compatibilité est corrigée** : `engines.dsh` n'est pas indicatif. DSH évalue cette plage seule et
+  refuse, à la composition du profile, toute ligne qui en sort, sauf exemption de version exacte accordée.
+- **Les métadonnées du gestionnaire de plugins, dans les dix langues,** listent désormais `0.3.0-rc.1` parmi les hôtes
+  vérifiés.
+
 ## [0.1.8] - 2026-12-01
 
 ### Ajouté

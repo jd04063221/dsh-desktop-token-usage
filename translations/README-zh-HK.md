@@ -59,11 +59,11 @@
 
 ## 兼容性與測試環境
 
-**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2 與 0.2.1-rc.2 上完整驗證，並核對了與 0.2.0-rc.1 的相容性。**
+**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2 與 0.3.0-rc.1 上完整驗證，並核對了與 0.2.0-rc.1 的相容性。**
 
 | 項目 | 測試環境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2` 與 `0.2.1-rc.2`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2` 與 `0.3.0-rc.1`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
 | 內置運行時 | Electron 44 / Chromium 152 / Node 24.18.1（把席位改成縱向列需要 `:has()`，Chrome 105+；配色主題需要 `light-dark()`，Chrome 123+） |
 | 作業系統 | Windows 11 Pro, build 26200, AMD64 |
 | Node（用來執行測試） | v25.2.1, v26.7.0 |
@@ -77,11 +77,22 @@
 本插件 import 的套件（`dsh-api-remotes`、`dsh-client-ui-layout`、`dsh-client-ui-sidebar`）名稱也保持不變。
 在 `0.2.0-rc.1` 上的手工試用回報儀表板與 Remote 調用正常；`0.2.0-rc.2` 則在本插件自己的開發機上跑了完整驗證：啟用達到 `fiberPhase: active`、側邊欄卡片與中央儀表板發出真實的 Remote 調用（`calls.json`）、`boot.json` 裡生效的窗口與 profile 一致。
 
-本插件**沒有**宣告任何 `@deepseek-ai/dsh*` peer dependency，而這正是 DSH 實際校驗的東西——不宣告 peer 範圍就完全不施加版本約束。`engines.dsh` 宣告為 `^0.1.7-rc.2 || ^0.2.0-rc.1` 純粹給人看：官方文檔明確指出宣告範圍並不會
-拒絕不相容的 Host。
+針對 `0.3.0-rc.1` 的核對是拿該版本自己的套件跑的：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs)
+用它自己的編碼器寫出工作階段日誌，再用它的 `tokenUsage` 投影折疊（VERDICT PASS）；本插件註冊進的每一處接縫，
+也都在它隨包發布的源碼裡逐一讀過：`sidebar.footer.action`（list，`id` + `order`）、
+`plugins.bundle.config`（以套件名為鍵）、`main`（按 key 索引）、`ctx.remote.$mount` 的貢獻校驗、
+`layout.selectPanel` 及其對未註冊面板的拒絕、locale 服務的 `register(namespace, dictionaries)` 形式，以及
+`configEditor.configuration()` / `edit()`。這些契約一條都沒變。變的是執行力度：DSH 只評估插件自己的
+`engines.dsh`，範圍不接納當前運行 Host 的行會被拒掉，所以在 `0.3.0-rc.1` 上 `^0.1.7-rc.2 || ^0.2.0-rc.1`
+雖然代碼跑得動，仍會在 profile 組裝時被關掉。本版本擴展了聲明的範圍。
+
+DSH 的相容性預檢會在該行掛載之前讀取插件清單。只要 `engines.dsh` 存在，它就只憑這一個字段判斷——沒有聲明 peer
+範圍並不等於放行——範圍不接納當前運行的 Host 時，該行會被禁用（`Plugin … is incompatible with dsh …`），
+直到授予精確版本的豁免。因此 `engines.dsh` 聲明為 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`：
+正好是本插件驗證過的 Host。它仍然沒有聲明任何 `@deepseek-ai/dsh*` peer dependency。
 
 **上表以外的版本未經測試。** 更早的 DSH 版本可能缺少本插件用到的 `plugins.bundle.config` 槽位與 `configEditor`
-服務（沒有它們就沒有配置卡，配置只能手動編輯 profile patch）；比 `0.2.1-rc.2` 更新的版本尚未驗證。
+服務（沒有它們就沒有配置卡，配置只能手動編輯 profile patch）；比 `0.3.0-rc.1` 更新的版本尚未驗證。
 
 ## 寫入磁盤的內容
 

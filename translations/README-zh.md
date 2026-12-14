@@ -54,11 +54,11 @@
 
 ## 兼容性与测试环境
 
-**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2 与 0.2.1-rc.2 上完整验证，并针对 0.2.0-rc.1 做了兼容性核对。**
+**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2 与 0.3.0-rc.1 上完整验证，并针对 0.2.0-rc.1 做了兼容性核对。**
 
 | 项目 | 实测环境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2` 与 `0.2.1-rc.2`（完整验证）、`0.2.0-rc.1`（兼容性核对） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2` 与 `0.3.0-rc.1`（完整验证）、`0.2.0-rc.1`（兼容性核对） |
 | 内置运行时 | Electron 44 / Chromium 152 / Node 24.18.1（把席位改成纵向列需要 `:has()`，Chrome 105+；配色跟随明暗需要 `light-dark()`，Chrome 123+） |
 | 操作系统 | Windows 11 专业版，build 26200，AMD64 |
 | Node（跑测试用） | v25.2.1、v26.7.0 |
@@ -72,12 +72,22 @@
 本插件 import 的包名（`dsh-api-remotes`、`dsh-client-ui-layout`、`dsh-client-ui-sidebar`）也都保持。
 另有一次在 `0.2.0-rc.1` 上的手工试用，看板与 Remote 调用正常；`0.2.0-rc.2` 则在本插件自己的开发机上跑了完整验证：激活到 `fiberPhase: active`、侧边栏卡片与中央看板发出真实的 Remote 调用（`calls.json`）、`boot.json` 里生效的窗口与 profile 一致。
 
-本插件**没有**声明任何 `@deepseek-ai/dsh*` 的 peer dependency，而 DSH 实际校验的正是 peer 范围——
-不声明就不施加任何版本约束。`engines.dsh` 声明为 `^0.1.7-rc.2 || ^0.2.0-rc.1` 仅供人阅读：
-官方文档明确写着 declaring a range does not reject incompatible hosts。
+针对 `0.3.0-rc.1` 的核对是拿该版本自己的包跑的：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs)
+用它自己的编码器写出会话日志，再用它的 `tokenUsage` 投影折叠（VERDICT PASS）；本插件注册进的每一处接缝，
+也都在它随包发布的源码里逐一读过：`sidebar.footer.action`（list，`id` + `order`）、
+`plugins.bundle.config`（以包名为键）、`main`（按 key 索引）、`ctx.remote.$mount` 的贡献校验、
+`layout.selectPanel` 及其对未注册面板的拒绝、locale 服务的 `register(namespace, dictionaries)` 形式，以及
+`configEditor.configuration()` / `edit()`。这些契约一条都没变。变的是执行力度：DSH 只评估插件自己的
+`engines.dsh`，范围不接纳当前运行 Host 的行会被拒掉，于是在 `0.3.0-rc.1` 上 `^0.1.7-rc.2 || ^0.2.0-rc.1`
+虽然代码能跑，仍会在 profile 组装时被关掉。本版本扩展了声明的范围。
+
+DSH 的兼容性预检会在该行挂载之前读取插件清单。只要 `engines.dsh` 存在，它就只按这一个字段判断——没有声明 peer
+范围并不等于放行——范围不接纳当前运行的 Host 时，该行会被禁用（`Plugin … is incompatible with dsh …`），
+直到授予精确版本的豁免。因此 `engines.dsh` 声明为 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`：
+正好是本插件验证过的那些 Host。它仍然没有声明任何 `@deepseek-ai/dsh*` 的 peer dependency。
 
 **上表之外的版本未测试。** 更早的 DSH 未必有本插件用到的 `plugins.bundle.config` 槽与 `configEditor` 服务
-（缺了配置卡，配置只能手改 profile patch）；比 `0.2.1-rc.2` 更新的版本还没验证过。
+（缺了配置卡，配置只能手改 profile patch）；比 `0.3.0-rc.1` 更新的版本还没验证过。
 
 ## 写入磁盘的内容
 

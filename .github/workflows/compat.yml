@@ -1,6 +1,11 @@
 # DSH-version compatibility: runs scripts/dsh-compat.mjs against the DSH
 # packages of one release, using that release OWN encoders and projection.
 #
+# The harness also asks that release's own compatibility preflight whether this
+# plugin's `engines.dsh` admits the host: an out-of-range plugin is denied at
+# profile composition even when every line of it still runs (0.3.0-rc.1 did
+# exactly that to the 0.2.x range), so a data-plane PASS alone is not enough.
+#
 # Trigger: manual only (workflow_dispatch with a version input), plus the
 # weekly Verify schedule does NOT call it: DSH packages are not on npm and
 # the versions to test come from the installed DSH on the maintainer machine.
@@ -41,6 +46,7 @@ jobs:
             "@deepseek-ai/dsh-session@${{ inputs.dsh_version }}" \
             "@deepseek-ai/dsh-session-format@${{ inputs.dsh_version }}" \
             "@deepseek-ai/dsh-session-format-catalog@${{ inputs.dsh_version }}" \
+            "@deepseek-ai/dsh-app-boot@${{ inputs.dsh_version }}" \
             "@deepseek-ai/dsh-token-meter@${{ inputs.dsh_version }}"
       - name: Run the compatibility harness
         run: node scripts/dsh-compat.mjs "$RUNNER_TEMP/dsh-live/node_modules/@deepseek-ai" "${{ inputs.dsh_version }}"

@@ -68,11 +68,11 @@ ci-dessus. La page du plugin dans le gestionnaire de plugins porte les plages de
 
 ## Compatibilité et environnement testé
 
-**Entièrement vérifié sur DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2 et 0.2.1-rc.2, contrôlé pour compatibilité avec 0.2.0-rc.1.**
+**Entièrement vérifié sur DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2 et 0.3.0-rc.1 ; contrôlé pour compatibilité avec 0.2.0-rc.1.**
 
 | Élément | Environnement testé |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2` et `0.2.1-rc.2` (vérification complète), `0.2.0-rc.1` (contrôle de compatibilité) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2` et `0.3.0-rc.1` (vérification complète), `0.2.0-rc.1` (contrôle de compatibilité) |
 | Environnement d'exécution embarqué | Electron 44 / Chromium 152 / Node 24.18.1 (transformer le siège en colonne nécessite `:has()`, Chrome 105+ ; le thème des palettes nécessite `light-dark()`, Chrome 123+) |
 | Système d'exploitation | Windows 11 Pro, build 26200, AMD64 |
 | Node (utilisé pour lancer les tests) | v25.2.1, v26.7.0 |
@@ -92,15 +92,27 @@ Remote fonctionnels ; `0.2.0-rc.2` a ensuite eu droit à l'exécution complète 
 plugin : activation jusqu'à `fiberPhase: active`, carte et tableau de bord émettant de vrais appels Remote
 (`calls.json`), et les fenêtres actives dans `boot.json` conformes au profile.
 
-Ce plugin ne déclare **aucune** peer dependency `@deepseek-ai/dsh*`, et c'est ce que DSH valide réellement — une plage
-peer absente n'applique aucune contrainte de version. `engines.dsh` est déclaré comme `^0.1.7-rc.2 || ^0.2.0-rc.1` pour
-les humains seulement : la documentation officielle dit clairement que déclarer une plage ne rejette pas les hôtes
-incompatibles.
+Pour `0.3.0-rc.1` le contrôle a été mené contre les paquets de cette version elle-même.
+[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) écrit un journal de session avec ses encodeurs et le plie avec sa
+projection `tokenUsage` (VERDICT PASS), et chaque interface dans laquelle ce plugin s'enregistre a été relue dans les sources
+livrées : `sidebar.footer.action` (liste, `id` + `order`), `plugins.bundle.config` (indexé par le nom du paquet), `main`
+(indexé), la validation des contributions de `ctx.remote.$mount`, `layout.selectPanel` et son refus d'un panneau non
+enregistré, la forme `register(namespace, dictionaries)` du service de locale, et `configEditor.configuration()` / `edit()`.
+Aucun de ces contrats n'a changé. Ce qui a changé, c'est la mise en application : DSH n'évalue que le `engines.dsh` propre au
+plugin et refuse toute ligne dont la plage n'admet pas l'hôte en cours, si bien que `^0.1.7-rc.2 || ^0.2.0-rc.1` est
+désactivé dès la composition du profile sur `0.3.0-rc.1` alors même que le code fonctionne. Cette version étend la plage
+déclarée.
+
+Le contrôle de compatibilité préalable de DSH lit le manifeste du plugin avant que la ligne ne soit montée. Lorsque
+`engines.dsh` est présent, il juge sur cette seule base — une plage peer absente n'est pas un laissez-passer — et une plage
+qui n'admet pas l'hôte en cours désactive la ligne (`Plugin … is incompatible with dsh …`) jusqu'à ce qu'une exemption de
+version exacte soit accordée. `engines.dsh` est donc déclaré comme `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1` : exactement
+les hôtes sur lesquels ce plugin a été vérifié. Il ne déclare toujours aucune peer dependency `@deepseek-ai/dsh*`.
 
 **Les versions autres que celles du tableau ci-dessus ne sont pas testées.** Les builds DSH plus anciens peuvent manquer
 le slot `plugins.bundle.config` et le service `configEditor` que ce plugin utilise (sans eux il n'y a pas de carte de
 configuration, et la configuration ne peut être modifiée qu'à la main dans le patch du profile) ; les builds plus
-récents que `0.2.0-rc.2` n'ont pas encore été vérifiés.
+récents que `0.3.0-rc.1` n'ont pas encore été vérifiés.
 
 ## Ce qu'il écrit sur le disque
 

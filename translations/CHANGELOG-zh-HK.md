@@ -21,6 +21,28 @@
   時間軸保持從左到右——這是已推出的十種語言都不需要的。見
   [設計稿](../docs/superpowers/specs/2026-10-01-i18n-design.md)。
 
+## [0.1.9] - 2026-12-14
+
+### 修正
+
+- **DSH 0.3.0-rc.1 在 profile 啟動時把插件關掉了**：DSH 的相容性預檢會在該行掛載之前讀取插件清單，只要
+  `engines.dsh` 存在，就單憑那個範圍判斷。`^0.1.7-rc.2 || ^0.2.0-rc.1` 不接納 `0.3.0-rc.1`，所以該行被拒絕，
+  回報 `Plugin dsh-desktop-token-usage@0.1.7 is incompatible with dsh 0.3.0-rc.1`。現在聲明的範圍已包含
+  `^0.3.0-rc.1`；插件代碼完全不用改。
+
+### 新增
+
+- **DSH 0.3.0-rc.1，已驗證**：`scripts/dsh-compat.mjs` 對著該版本自己的工作階段編碼器與 `tokenUsage`
+  投影跑過（VERDICT PASS）；本插件註冊進的每一處接縫，都在該版本隨包發布的源碼裡讀過（`sidebar.footer.action`、
+  `plugins.bundle.config`、`main`、`$mount` 貢獻校驗、`layout.selectPanel`、locale 服務的 `register`，以及
+  `configEditor.configuration()` / `edit()`），契約沒有變化；新範圍也被 DSH 0.3.0-rc.1 自己的相容性評估器接受。
+
+### 變更
+
+- **相容性文檔已更正**：`engines.dsh` 不是僅供參考的說明。DSH 只評估那一個範圍，落在範圍外的行會在 profile
+  組裝時被拒絕，除非獲得精確版本的豁免。
+- **十種語言裡的插件管理器元數據**現在都把 `0.3.0-rc.1` 列入已驗證的 Host。
+
 ## [0.1.8] - 2026-12-01
 
 ### 新增

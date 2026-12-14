@@ -21,6 +21,31 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
   l'asse temporale da sinistra a destra — che nessuna delle dieci lingue pubblicate richiede. Vedi
   [la progettazione](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.9] - 2026-12-14
+
+### Corretto
+
+- **DSH 0.3.0-rc.1 spegneva il plugin all'avvio del profile**: il preflight di compatibilità di DSH legge il manifest del
+  plugin prima che la riga venga montata e, quando `engines.dsh` è presente, giudica solo da quel range.
+  `^0.1.7-rc.2 || ^0.2.0-rc.1` non ammette `0.3.0-rc.1`, quindi la riga è stata rifiutata con
+  `Plugin dsh-desktop-token-usage@0.1.7 is incompatible with dsh 0.3.0-rc.1`. Il range dichiarato ora include `^0.3.0-rc.1`;
+  nessun codice del plugin ha dovuto cambiare.
+
+### Aggiunto
+
+- **DSH 0.3.0-rc.1, verificato**: `scripts/dsh-compat.mjs` eseguito sugli encoder di sessione e sulla proiezione
+  `tokenUsage` di quella stessa release (VERDICT PASS), ogni interfaccia in cui questo plugin si registra letta nei sorgenti
+  pubblicati (`sidebar.footer.action`, `plugins.bundle.config`, `main`, la validazione dei contributi `$mount`,
+  `layout.selectPanel`, il `register` del servizio di locale, e `configEditor.configuration()` / `edit()`) senza alcun cambio
+  di contratto, e il nuovo range accettato dall'evaluator di compatibilità di DSH 0.3.0-rc.1 stesso.
+
+### Modificato
+
+- **La documentazione sulla compatibilità è corretta**: `engines.dsh` non è un semplice avviso. DSH valuta quel range da
+  solo e rifiuta, alla composizione del profile, una riga che ne resta fuori, a meno che non venga concessa un'esenzione per
+  la versione esatta.
+- **I metadati del plugin manager in tutte e dieci le lingue** ora elencano `0.3.0-rc.1` tra gli host verificati.
+
 ## [0.1.8] - 2026-12-01
 
 ### Aggiunto
