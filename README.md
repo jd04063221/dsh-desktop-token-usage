@@ -375,4 +375,4 @@ own `translations/README-<id>.md` / `translations/CHANGELOG-<id>.md`. All ten ar
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE)

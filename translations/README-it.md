@@ -372,4 +372,4 @@ il suo `translations/README-<id>.md` / `translations/CHANGELOG-<id>.md`. Tutte e
 
 ## Licenza
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)

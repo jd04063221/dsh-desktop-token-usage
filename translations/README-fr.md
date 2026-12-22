@@ -396,4 +396,4 @@ langue a son propre `translations/README-<id>.md` / `translations/CHANGELOG-<id>
 
 ## Licence
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)

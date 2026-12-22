@@ -251,4 +251,4 @@ translations/                 残り9言語の README と CHANGELOG
 
 ## ライセンス
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)
