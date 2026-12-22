@@ -391,4 +391,4 @@ cada archivo.
 
 ## Licencia
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)

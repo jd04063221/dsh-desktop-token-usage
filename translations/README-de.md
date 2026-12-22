@@ -376,4 +376,4 @@ ihre eigenen `translations/README-<id>.md` / `translations/CHANGELOG-<id>.md`. A
 
 ## Lizenz
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)

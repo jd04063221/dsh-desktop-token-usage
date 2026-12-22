@@ -331,4 +331,4 @@ translations/                 其餘九種語言的 README 與 CHANGELOG
 
 ## 授權
 
-MIT
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE)
