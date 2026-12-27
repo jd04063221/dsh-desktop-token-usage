@@ -21,7 +21,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   der Zeitachse von links nach rechts —, was keine der zehn ausgelieferten Sprachen erfordert. Siehe
   [das Design](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.9b] - 2026-12-27
+## [0.1.10] - 2026-12-27
 
 ### Behoben
 
