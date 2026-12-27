@@ -20,6 +20,26 @@
   從右到左的外殼——內距、提示框與座標軸側別都要鏡像，而時間軸仍保持由左至右——這十種發佈語言都不需要。見
   [設計文件](../docs/superpowers/specs/2026-10-01-i18n-design.md)。
 
+## [0.1.10] - 2026-12-27
+
+### 修復
+
+- **DSH 0.4.0-rc.1 在 profile 啟動時把插件關掉了**：`engines.dsh` 宣告的範圍止於 `^0.3.0-rc.1`，DSH 的相容性預檢以
+  `incompatible-version` 拒絕了該列。現在範圍已包含 `^0.4.0-rc.1`；Host 的資料與投影程式碼無需改動。
+- **Cordis 關聯服務鍵在 DSH 0.4 改用 `:`**：用戶端現在注入 `remote:dshUsage`（屬性存取仍是 `ctx.remote.dshUsage`），
+  同時為不支援冒號鍵的 DSH 0.3 及更早版本保留舊的 `remote.dshUsage`；哪個鍵先解析成功就由哪個綁定用量命名空間。
+
+### 新增
+
+- **DSH 0.4.0-rc.1，已驗證**：`scripts/dsh-compat.mjs` 用該版本自己的工作階段編碼器與 `tokenUsage` 投影執行（VERDICT PASS）；
+  本插件註冊進的槽位契約（`sidebar.footer.action` 仍是 `{ wide }`、`id` + `order`，以及 `plugins.bundle.config`、`main`）
+  已在該版本的槽位目錄中核對，其餘接縫（`layout.selectPanel`、locale 服務的 `register(namespace, dictionaries)`、
+  `ctx.remote.$mount` 的貢獻校驗、Typert 註冊表）經 diff 均無契約變更。
+
+### 變更
+
+- **全部十種語言的插件管理元資料**現在都把 `0.4.0-rc.1` 列入已驗證的 Host。
+
 ## [0.1.9] - 2026-12-14
 
 ### 修復

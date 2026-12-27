@@ -21,6 +21,30 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   der Zeitachse von links nach rechts —, was keine der zehn ausgelieferten Sprachen erfordert. Siehe
   [das Design](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.10] - 2026-12-27
+
+### Behoben
+
+- **DSH 0.4.0-rc.1 schaltete das Plugin beim Profilstart ab**: Der deklarierte `engines.dsh`-Range endete bei
+  `^0.3.0-rc.1`, sodass die Kompatibilitätsprüfung von DSH die Zeile mit `incompatible-version` ablehnte. Der Range
+  enthält jetzt `^0.4.0-rc.1`; am Host-Datenpfad und an der Projektion war nichts zu ändern.
+- **Cordis-Dienstschlüssel verwenden auf DSH 0.4 `:`**: Der Client injiziert jetzt `remote:dshUsage` (der
+  Eigenschaftszugriff bleibt `ctx.remote.dshUsage`) und für DSH 0.3 und älter, die keine Doppelpunkt-Schlüssel kennen,
+  weiterhin das alte `remote.dshUsage`; der erste Schlüssel, der auflöst, bindet den Usage-Namespace.
+
+### Hinzugefügt
+
+- **DSH 0.4.0-rc.1, verifiziert**: `scripts/dsh-compat.mjs` gegen die eigenen Session-Encoder und die
+  `tokenUsage`-Projektion dieser Veröffentlichung ausgeführt (VERDICT PASS); die Slot-Verträge, in denen sich dieses
+  Plugin registriert (`sidebar.footer.action` weiterhin `{ wide }` mit `id` + `order`, außerdem `plugins.bundle.config`
+  und `main`), im Slot-Katalog dieser Veröffentlichung gelesen, und die übrigen Schnittstellen (`layout.selectPanel`,
+  `register(namespace, dictionaries)` des Locale-Dienstes, die Beitragsvalidierung von `ctx.remote.$mount`, die
+  Typert-Registry) ohne Vertragsänderung gedifft.
+
+### Geändert
+
+- **Die Plugin-Manager-Metadaten in allen zehn Sprachen** führen `0.4.0-rc.1` jetzt unter den verifizierten Hosts.
+
 ## [0.1.9] - 2026-12-14
 
 ### Behoben

@@ -478,8 +478,8 @@ test('the Client half requires only React and registers both slots', async () =>
 
   assert.deepEqual(
     plain(record.injected),
-    [['locale'], ['layout'], ['remote.dshUsage']],
-    'the locale service, the layout service and the Remote namespace must all be awaited',
+    [['locale'], ['layout'], ['remote:dshUsage'], ['remote.dshUsage']],
+    'the locale service, the layout service and both Remote namespace keys (0.4 colon, legacy dot) must all be awaited',
   )
   assert.equal(record.mounted.length, 1)
 
