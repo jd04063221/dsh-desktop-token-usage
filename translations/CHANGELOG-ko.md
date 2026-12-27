@@ -21,6 +21,29 @@
   `ar`은 오른쪽에서 왼쪽 셸도 필요합니다 — 좌우 반전된 여백, 툴팁, 축 위치를 담되 시간축은 왼쪽에서 오른쪽으로 — 제공되는
   열 언어는 어느 것도 이런 것을 요구하지 않습니다. [설계 문서](../docs/superpowers/specs/2026-10-01-i18n-design.md)를 보세요.
 
+## [0.1.10] - 2026-12-27
+
+### 수정됨
+
+- **DSH 0.4.0-rc.1에서 프로파일 시작 시 플러그인이 꺼짐**: 선언된 `engines.dsh` 범위가 `^0.3.0-rc.1`에서 끝나
+  DSH의 호환성 사전 점검이 그 행을 `incompatible-version`으로 거부했습니다. 범위에 이제 `^0.4.0-rc.1`이 포함되며,
+  Host 데이터 경로와 프로젝션 코드는 변경할 필요가 없었습니다.
+- **Cordis 관련 서비스 키가 DSH 0.4에서 `:`로 변경**: 클라이언트는 이제 `remote:dshUsage`를 주입하고(속성 접근은
+  `ctx.remote.dshUsage` 그대로) 콜론 키가 없는 DSH 0.3 이하를 위해 예전 `remote.dshUsage`도 계속 주입합니다.
+  먼저 해석되는 키가 사용량 네임스페이스를 바인딩합니다.
+
+### 추가됨
+
+- **DSH 0.4.0-rc.1 검증**: `scripts/dsh-compat.mjs`를 그 버전 자체의 세션 인코더와 `tokenUsage` 프로젝션에 대해
+  실행했습니다(VERDICT PASS). 이 플러그인이 등록하는 슬롯 계약(`sidebar.footer.action`은 여전히 `{ wide }`와
+  `id` + `order`, 그리고 `plugins.bundle.config`, `main`)을 그 버전의 슬롯 카탈로그에서 확인했고, 나머지 이음새
+  (`layout.selectPanel`, 로케일 서비스의 `register(namespace, dictionaries)`, `ctx.remote.$mount` 기여 검증,
+  Typert 레지스트리)는 diff 결과 계약 변경이 없었습니다.
+
+### 변경됨
+
+- **열 개 언어의 플러그인 관리자 메타데이터**가 이제 검증된 Host에 `0.4.0-rc.1`을 포함합니다.
+
 ## [0.1.9] - 2026-12-14
 
 ### 수정됨

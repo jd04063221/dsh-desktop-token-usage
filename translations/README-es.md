@@ -64,11 +64,11 @@ página del plugin en el gestor de plugins contiene los intervalos de las ventan
 
 ## Compatibilidad y entorno probado
 
-**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2 y 0.3.0-rc.1; comprobado para compatibilidad con 0.2.0-rc.1.**
+**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1 y 0.4.0-rc.1; comprobado para compatibilidad con 0.2.0-rc.1.**
 
 | Elemento | Entorno probado |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2` y `0.3.0-rc.1` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1` y `0.4.0-rc.1` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
 | Runtime incluido | Electron 44 / Chromium 152 / Node 24.18.1 (convertir el asiento en columna necesita `:has()`, Chrome 105+; el temado de las paletas necesita `light-dark()`, Chrome 123+) |
 | Sistema operativo | Windows 11 Pro, compilación 26200, AMD64 |
 | Node (para ejecutar las pruebas) | v25.2.1, v26.7.0 |
@@ -97,15 +97,26 @@ Ninguno de esos contratos cambió. Lo que sí cambió es cómo se aplica: DSH ev
 y deniega una fila cuyo rango no admita el host en ejecución, de modo que `^0.1.7-rc.2 || ^0.2.0-rc.1` queda desactivado en
 la composición del profile sobre `0.3.0-rc.1` aunque el código funcione. Esta versión amplía el rango declarado.
 
+Para `0.4.0-rc.1` la comprobación se hizo de la misma forma. [`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) escribe un
+registro de sesión con los codificadores de esa versión y lo pliega con su proyección `tokenUsage` (VERDICT PASS). Los
+contratos de slot en los que se registra este plugin —`sidebar.footer.action` (sigue siendo `{ wide }`, `id` + `order`),
+`plugins.bundle.config` y `main`— no han cambiado en el catálogo de slots de esa versión, como tampoco `layout.selectPanel`,
+`register(namespace, dictionaries)` del servicio de locale, la validación de contribuciones de `ctx.remote.$mount` ni el
+registro Typert. Lo que sí cambió es Cordis: las claves de servicio asociadas usan ahora `:` en lugar de `.`
+(`remote:<namespace>`, el acceso a propiedades sigue siendo `ctx.remote.<namespace>`), y el entorno de ejecución sigue
+normalizando en silencio la forma con puntos. Por eso el cliente inyecta tanto `remote:dshUsage` como la antigua
+`remote.dshUsage`; la primera clave que se resuelve es la que enlaza el espacio de nombres. La ejecución en vivo en un host Web `0.4.0-rc.1` activó el plugin, mostró datos reales de sesión en la tarjeta de la barra lateral, abrió el panel al hacer clic y registró las llamadas Remote navegador → Host en `calls.json`. `engines.dsh` incluye ahora
+`^0.4.0-rc.1`.
+
 La comprobación previa de compatibilidad de DSH lee el manifiesto del plugin antes de que se monte la fila. Cuando
 `engines.dsh` está presente juzga solo por él —un rango peer ausente no es un salvoconducto— y un rango que no admita el host
 en ejecución desactiva la fila (`Plugin … is incompatible with dsh …`) hasta que se conceda una exención de versión exacta.
-Por eso `engines.dsh` se declara como `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`: exactamente los hosts en los que se ha
+Por eso `engines.dsh` se declara como `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1`: exactamente los hosts en los que se ha
 verificado este plugin. Sigue sin declarar ninguna dependencia peer `@deepseek-ai/dsh*`.
 
 **Las versiones distintas de las de la tabla de arriba no están probadas.** Compilaciones anteriores de DSH pueden carecer del
 slot `plugins.bundle.config` y del servicio `configEditor` que usa este plugin (sin ellos no hay tarjeta de configuración, y la
-configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.3.0-rc.1` aún no se
+configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.4.0-rc.1` aún no se
 han verificado.
 
 ## Qué escribe en el disco

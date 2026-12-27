@@ -3134,14 +3134,24 @@ body:not([data-ds-dark-theme]) .dtu-root{color-scheme:light}
               return
             }
             unmount = dispose
-            ctx.inject([`remote.${REMOTE_NAMESPACE}`], (namespaceCtx) => {
+            // DSH 0.4 renamed the associated service key from `remote.<ns>` to
+            // `remote:<ns>` (property access stays `ctx.remote.<ns>`), while
+            // DSH 0.3 and older only know the dotted key. Inject both and let
+            // the first one that resolves bind the namespace.
+            let bound = false
+            const bind = (namespaceCtx) => {
+              if (bound) return
+              bound = true
               namespace = namespaceCtx.remote[REMOTE_NAMESPACE]
               void load()
               void loadConfig()
               namespaceCtx.effect(() => () => {
+                bound = false
                 namespace = undefined
               }, 'dsh-desktop-token-usage: usage namespace')
-            })
+            }
+            ctx.inject([`remote:${REMOTE_NAMESPACE}`], bind)
+            ctx.inject([`remote.${REMOTE_NAMESPACE}`], bind)
           })
           .catch((error) => {
             console.error('[dsh-desktop-token-usage] could not mount the usage remote:', error)

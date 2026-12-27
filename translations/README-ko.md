@@ -62,11 +62,11 @@ DSH(DeepSeek Harness)용 **완전 오프라인** Token 사용량 통계 플러�
 
 ## 호환성 및 테스트 환경
 
-**DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1에서 완전히 검증했고, 0.2.0-rc.1은 호환성을 확인했습니다.**
+**DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1, 0.4.0-rc.1에서 완전히 검증했고, 0.2.0-rc.1은 호환성을 확인했습니다.**
 
 | 항목 | 테스트 환경 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2` 및 `0.3.0-rc.1` (전체 검증), `0.2.0-rc.1` (호환성 확인) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1` 및 `0.4.0-rc.1` (전체 검증), `0.2.0-rc.1` (호환성 확인) |
 | 번들 런타임 | Electron 44 / Chromium 152 / Node 24.18.1 (자리를 세로 열로 바꾸려면 `:has()`, Chrome 105+; 팔레트 테마에는 `light-dark()`, Chrome 123+) |
 | 운영 체제 | Windows 11 Pro, build 26200, AMD64 |
 | Node (테스트 실행용) | v25.2.1, v26.7.0 |
@@ -92,15 +92,17 @@ DSH(DeepSeek Harness)용 **완전 오프라인** Token 사용량 통계 플러�
 플러그인 자신의 `engines.dsh`만 평가해 실행 중인 Host를 허용하지 않는 범위의 행을 거부하므로, `^0.1.7-rc.2 || ^0.2.0-rc.1`은
 코드가 동작하더라도 `0.3.0-rc.1`의 프로파일 구성 시점에 꺼집니다. 이번 릴리스는 선언 범위를 확장합니다.
 
+`0.4.0-rc.1`에 대한 확인도 같은 방식으로 진행했습니다. [`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs)가 그 버전의 인코더로 세션 로그를 쓰고 `tokenUsage` 프로젝션으로 접어 넣습니다(VERDICT PASS). 이 플러그인이 등록하는 슬롯 계약 — `sidebar.footer.action`(여전히 `{ wide }`, `id` + `order`), `plugins.bundle.config`, `main` — 은 그 버전의 슬롯 카탈로그에서도 변하지 않았고, `layout.selectPanel`, 로케일 서비스의 `register(namespace, dictionaries)`, `ctx.remote.$mount` 기여 검증, Typert 레지스트리도 마찬가지입니다. 바뀐 것은 Cordis입니다: 관련 서비스 키가 `.` 대신 `:`를 사용하게 되었고(`remote:<namespace>`, 속성 접근은 여전히 `ctx.remote.<namespace>`), 런타임은 여전히 점 표기 방식을 조용히 정규화합니다. 그래서 클라이언트는 `remote:dshUsage`와 예전 `remote.dshUsage`를 모두 주입하며, 먼저 해석되는 키가 네임스페이스를 바인딩합니다. `0.4.0-rc.1` Web Host에서의 실기 확인에서는 플러그인이 활성화되고 사이드바 카드에 실제 세션 데이터가 표시되었으며, 클릭하면 대시보드가 열리고 브라우저 → Host Remote 호출이 `calls.json`에 기록되었습니다. `engines.dsh`에는 이제 `^0.4.0-rc.1`이 포함됩니다.
+
 DSH의 호환성 사전 점검은 행이 마운트되기 전에 플러그인 매니페스트를 읽습니다. `engines.dsh`가 있으면 그것만으로 판단하며 —
 peer 범위가 없다고 해서 무조건 통과되는 것은 아닙니다 — 실행 중인 Host를 허용하지 않는 범위는 정확한 버전의 예외가 부여될
 때까지 그 행을 비활성화합니다(`Plugin … is incompatible with dsh …`). 그래서 `engines.dsh`는
-`^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`로 선언되어 있습니다: 이 플러그인이 검증한 Host와 정확히 같습니다. 여전히
+`^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1`로 선언되어 있습니다: 이 플러그인이 검증한 Host와 정확히 같습니다. 여전히
 `@deepseek-ai/dsh*` peer dependency는 선언하지 않습니다.
 
 **위 표에 없는 버전은 테스트하지 않았습니다.** 더 이전의 DSH 빌드에는 이 플러그인이 쓰는 `plugins.bundle.config` 슬롯과
 `configEditor` 서비스가 없을 수 있습니다(없으면 설정 카드가 없고, 설정은 profile 패치를 손으로 수정해서만 바꿀 수
-있습니다). `0.3.0-rc.1`보다 새로운 빌드는 아직 검증하지 않았습니다.
+있습니다). `0.4.0-rc.1`보다 새로운 빌드는 아직 검증하지 않았습니다.
 
 ## 디스크에 쓰는 것
 

@@ -21,6 +21,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the time axis left-to-right — which none of the ten shipped languages require. See
   [the design](docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.10] - 2026-12-27
+
+### Fixed
+
+- **DSH 0.4.0-rc.1 switched the plugin off at profile startup**: the declared `engines.dsh` range stopped at
+  `^0.3.0-rc.1`, so DSH's compatibility preflight denied the row with `incompatible-version`. The range now includes
+  `^0.4.0-rc.1`; neither the Host data path nor the projection code needed to change.
+- **Cordis associated service keys use `:` on DSH 0.4**: the client now injects `remote:dshUsage` (property access
+  stays `ctx.remote.dshUsage`) and still injects the legacy `remote.dshUsage` for DSH 0.3 and older, which have no
+  colon keys; the first key that resolves binds the usage namespace.
+
+### Added
+
+- **DSH 0.4.0-rc.1, verified**: `scripts/dsh-compat.mjs` run against that release's own session encoders and
+  `tokenUsage` projection (VERDICT PASS); the slot contracts this plugin registers into (`sidebar.footer.action`
+  still `{ wide }` with `id` + `order`, plus `plugins.bundle.config` and `main`) read in that release's slot catalog;
+  and the remaining seams (`layout.selectPanel`, the locale service's `register(namespace, dictionaries)`, the
+  `ctx.remote.$mount` contribution validation, the Typert registry) diffed with no contract change.
+
+### Changed
+
+- **The plugin-manager metadata in all ten languages** now lists `0.4.0-rc.1` among the verified hosts.
+
 ## [0.1.9] - 2026-12-14
 
 ### Fixed

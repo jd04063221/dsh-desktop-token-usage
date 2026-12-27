@@ -54,11 +54,11 @@
 
 ## 兼容性与测试环境
 
-**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2 与 0.3.0-rc.1 上完整验证，并针对 0.2.0-rc.1 做了兼容性核对。**
+**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1 与 0.4.0-rc.1 上完整验证，并针对 0.2.0-rc.1 做了兼容性核对。**
 
 | 项目 | 实测环境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2` 与 `0.3.0-rc.1`（完整验证）、`0.2.0-rc.1`（兼容性核对） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2`、`0.3.0-rc.1` 与 `0.4.0-rc.1`（完整验证）、`0.2.0-rc.1`（兼容性核对） |
 | 内置运行时 | Electron 44 / Chromium 152 / Node 24.18.1（把席位改成纵向列需要 `:has()`，Chrome 105+；配色跟随明暗需要 `light-dark()`，Chrome 123+） |
 | 操作系统 | Windows 11 专业版，build 26200，AMD64 |
 | Node（跑测试用） | v25.2.1、v26.7.0 |
@@ -81,13 +81,15 @@
 `engines.dsh`，范围不接纳当前运行 Host 的行会被拒掉，于是在 `0.3.0-rc.1` 上 `^0.1.7-rc.2 || ^0.2.0-rc.1`
 虽然代码能跑，仍会在 profile 组装时被关掉。本版本扩展了声明的范围。
 
+针对 `0.4.0-rc.1` 的核对同样拿该版本自己的包进行：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) 用它自己的编码器写出会话日志并用 `tokenUsage` 投影折叠（VERDICT PASS）。本插件注册进的槽位契约——`sidebar.footer.action`（仍是 `{ wide }`、`id` + `order`）、`plugins.bundle.config` 与 `main`——在该版本的槽位目录中没有变化，`layout.selectPanel`、locale 服务的 `register(namespace, dictionaries)`、`ctx.remote.$mount` 的贡献校验与 Typert 注册表也保持不变。发生变化的是 Cordis：关联服务键改用 `:` 而不是 `.`（`remote:<namespace>`，属性访问仍是 `ctx.remote.<namespace>`），运行时仍会静默归一化带点的写法。因此客户端同时注入 `remote:dshUsage` 与旧的 `remote.dshUsage`，哪个先解析成功就由哪个绑定命名空间。实机验证在 `0.4.0-rc.1` 的 Web Host 上完成：插件成功激活，侧边栏卡片渲染出真实的会话数据，点击后打开看板，浏览器 → Host 的 Remote 调用记录在 `calls.json` 中。`engines.dsh` 现已包含 `^0.4.0-rc.1`。
+
 DSH 的兼容性预检会在该行挂载之前读取插件清单。只要 `engines.dsh` 存在，它就只按这一个字段判断——没有声明 peer
 范围并不等于放行——范围不接纳当前运行的 Host 时，该行会被禁用（`Plugin … is incompatible with dsh …`），
-直到授予精确版本的豁免。因此 `engines.dsh` 声明为 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1`：
+直到授予精确版本的豁免。因此 `engines.dsh` 声明为 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1`：
 正好是本插件验证过的那些 Host。它仍然没有声明任何 `@deepseek-ai/dsh*` 的 peer dependency。
 
 **上表之外的版本未测试。** 更早的 DSH 未必有本插件用到的 `plugins.bundle.config` 槽与 `configEditor` 服务
-（缺了配置卡，配置只能手改 profile patch）；比 `0.3.0-rc.1` 更新的版本还没验证过。
+（缺了配置卡，配置只能手改 profile patch）；比 `0.4.0-rc.1` 更新的版本还没验证过。
 
 ## 写入磁盘的内容
 
