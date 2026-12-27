@@ -21,7 +21,7 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   miroir, l'axe temporel restant de gauche à droite — qu'aucune des dix langues livrées ne demande. Voir
   [la conception](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.10] - 2026-12-27
+## [0.1.9b] - 2026-12-27
 
 ### Corrigé
 

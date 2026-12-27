@@ -81,6 +81,16 @@ jobs:
           fi
           echo "tag $GITHUB_REF_NAME matches package version $version"
 
+      # Adaptation releases use letter-suffixed versions (`0.1.9b`) that npm rejects:
+      # they are local/repository markers, and only a numeric X.Y.Z version may be published.
+      - name: Refuse a letter-suffixed adaptation version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::refusing to publish $version: letter-suffixed adaptation versions are local markers, bump to a numeric X.Y.Z release first"
+            exit 1
+          fi
+
       # A manual `publish` from any branch other than main would still push to
       # the `latest` dist-tag, so real uploads are gated to main (tags) and to a
       # manual run dispatched from main. Pre-release versions (the local `-rc.N`

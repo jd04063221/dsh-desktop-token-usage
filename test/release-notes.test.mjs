@@ -17,7 +17,7 @@ const base = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')
   .repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
 const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
 /** Released versions, newest first. */
-const versions = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)].map((match) => match[1])
+const versions = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+[a-z]?)\]/gm)].map((match) => match[1])
 
 const run = (...args) => {
   try {
