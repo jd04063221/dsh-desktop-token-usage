@@ -21,7 +21,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
   ejes, con el eje temporal de izquierda a derecha—, que ninguno de los diez idiomas incluidos requiere. Consulte
   [el diseño](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.10] - 2026-12-27
+## [0.1.9b] - 2026-12-27
 
 ### Corregido
 

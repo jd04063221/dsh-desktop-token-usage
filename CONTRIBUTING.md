@@ -50,7 +50,13 @@ in the PR.
 
 ## Versioning (matches the maintainer local workflow)
 
-- Three-part versions only, no letter suffixes, no prerelease on `main`.
-- During development the version carries `-rc.N`; the suffix is dropped before push.
-- The CHANGELOG section is titled with the target version while unreleased,
-  dated on push day. `node scripts/prepare-release.mjs <version>` automates this.
+- **Adaptation releases without a major feature keep the numeric version and continue the letter suffix**
+  `a`, `b`, `c`, …: `0.1.9a` → `0.1.9b` → `0.1.9c`. A new DSH compatibility update, a dependency bump
+  or a small fix is such an adaptation release.
+- **A major feature update bumps the numeric version** (`0.1.10`, `0.2.0`, …). Adaptation releases after
+  that restart the letter sequence (`0.1.10a`, `0.1.10b`, …).
+- Letter-suffixed versions are repository/local markers, not npm versions: npm only accepts three-part
+  semver. A publishable npm release therefore uses a numeric `X.Y.Z` version, which carries the
+  accumulated changes when the next feature release is cut.
+- The CHANGELOG section is titled with the target version, dated on push day.
+  `node scripts/prepare-release.mjs <version>` automates this and accepts an optional single trailing letter.
