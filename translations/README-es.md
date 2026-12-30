@@ -64,11 +64,11 @@ página del plugin en el gestor de plugins contiene los intervalos de las ventan
 
 ## Compatibilidad y entorno probado
 
-**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1 y 0.4.0-rc.1; comprobado para compatibilidad con 0.2.0-rc.1.**
+**Verificado por completo en DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1, 0.4.0-rc.1 y 0.4.0-rc.2; comprobado para compatibilidad con 0.2.0-rc.1.**
 
 | Elemento | Entorno probado |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1` y `0.4.0-rc.1` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1`, `0.4.0-rc.1` y `0.4.0-rc.2` (verificación completa), `0.2.0-rc.1` (comprobación de compatibilidad) |
 | Runtime incluido | Electron 44 / Chromium 152 / Node 24.18.1 (convertir el asiento en columna necesita `:has()`, Chrome 105+; el temado de las paletas necesita `light-dark()`, Chrome 123+) |
 | Sistema operativo | Windows 11 Pro, compilación 26200, AMD64 |
 | Node (para ejecutar las pruebas) | v25.2.1, v26.7.0 |
@@ -108,6 +108,8 @@ normalizando en silencio la forma con puntos. Por eso el cliente inyecta tanto `
 `remote.dshUsage`; la primera clave que se resuelve es la que enlaza el espacio de nombres. La ejecución en vivo en un host Web `0.4.0-rc.1` activó el plugin, mostró datos reales de sesión en la tarjeta de la barra lateral, abrió el panel al hacer clic y registró las llamadas Remote navegador → Host en `calls.json`. `engines.dsh` incluye ahora
 `^0.4.0-rc.1`.
 
+Para `0.4.0-rc.2` la comprobación se hizo de la misma forma. [`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) pasa contra los codificadores de sesión y la proyección `tokenUsage` de esa versión, y su comprobación previa de compatibilidad admite el rango declarado `^0.4.0-rc.1` (que ya cubre todas las versiones preliminares de 0.4.0). Al comparar las fuentes publicadas con `0.4.0-rc.1`, solo cambiaron el CSS de la barra de título de Windows de la barra lateral/el layout y paquetes no relacionados (chat, conversation, sidebar-right, operaciones de archivos); los contratos de slot en los que se registra este plugin (`sidebar.footer.action`, todavía `{ wide }` con `id` + `order`, `plugins.bundle.config`, `main`), `layout.selectPanel`, el servicio de locale, la validación de `ctx.remote.$mount` y el registro Typert no han cambiado. La comprobación en vivo se ejecutó en el DSH Desktop `0.4.0-rc.2` de la máquina de desarrollo, que cargó el plugin instalado `0.1.10`: `boot.json` registra la activación y `calls.json` las llamadas navegador → Host emitidas por la tarjeta. No fue necesario cambiar código del plugin.
+
 La comprobación previa de compatibilidad de DSH lee el manifiesto del plugin antes de que se monte la fila. Cuando
 `engines.dsh` está presente juzga solo por él —un rango peer ausente no es un salvoconducto— y un rango que no admita el host
 en ejecución desactiva la fila (`Plugin … is incompatible with dsh …`) hasta que se conceda una exención de versión exacta.
@@ -116,7 +118,7 @@ verificado este plugin. Sigue sin declarar ninguna dependencia peer `@deepseek-a
 
 **Las versiones distintas de las de la tabla de arriba no están probadas.** Compilaciones anteriores de DSH pueden carecer del
 slot `plugins.bundle.config` y del servicio `configEditor` que usa este plugin (sin ellos no hay tarjeta de configuración, y la
-configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.4.0-rc.1` aún no se
+configuración solo puede editarse a mano en el patch del profile); las compilaciones más recientes que `0.4.0-rc.2` aún no se
 han verificado.
 
 ## Qué escribe en el disco

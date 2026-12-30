@@ -21,6 +21,27 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   miroir, l'axe temporel restant de gauche à droite — qu'aucune des dix langues livrées ne demande. Voir
   [la conception](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.10a] - 2026-12-30
+
+### Corrigé
+
+- **Mise à jour de dépendance** : `@deepseek-ai/schemastery` 3.20.1 → 3.21.0 et `@deepseek-ai/cosmokit` 1.10.1 → 1.11.0
+  (PR #13) ; seul le lockfile change, le code du plugin reste intact.
+
+### Ajouté
+
+- **DSH 0.4.0-rc.2, vérifié** : `scripts/dsh-compat.mjs` exécuté contre les encodeurs de session et la projection
+  `tokenUsage` propres à cette version (VERDICT PASS) ; son pré-vol de compatibilité admet la plage déclarée
+  `^0.4.0-rc.1` (qui couvre déjà toutes les préversions 0.4.0), et les contrats de slot dans lesquels ce plugin
+  s'enregistre sont inchangés par rapport à 0.4.0-rc.1. L'hôte Desktop en direct sur 0.4.0-rc.2 a activé le plugin
+  installé 0.1.10 et enregistré les appels navigateur → Host de la carte ; aucun code du plugin n'a eu besoin de changer.
+
+### Modifié
+
+- **Les métadonnées du gestionnaire de plugins et la documentation de compatibilité dans les dix langues** listent
+  désormais `0.4.0-rc.2` parmi les hôtes vérifiés.
+- **Version `0.1.10a`** : cette version d'adaptation seule avance le suffixe alphabétique selon la règle de release.
+
 ## [0.1.10] - 2026-12-27
 
 ### Corrigé

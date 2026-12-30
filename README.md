@@ -62,11 +62,11 @@ page in the Plugins manager carries the window spans, the grouping and the palet
 
 ## Compatibility and tested environment
 
-**Fully verified on DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1 and 0.4.0-rc.1; checked for compatibility with 0.2.0-rc.1.**
+**Fully verified on DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1, 0.4.0-rc.1 and 0.4.0-rc.2; checked for compatibility with 0.2.0-rc.1.**
 
 | Item | Tested environment |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1` and `0.4.0-rc.1` (full verification); `0.2.0-rc.1` (compatibility check) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1`, `0.4.0-rc.1` and `0.4.0-rc.2` (full verification); `0.2.0-rc.1` (compatibility check) |
 | Bundled runtime | Electron 44 / Chromium 152 / Node 24.18.1 (turning the seat into a column needs `:has()`, Chrome 105+; palette theming needs `light-dark()`, Chrome 123+) |
 | Operating system | Windows 11 Pro, build 26200, AMD64 |
 | Node (used to run the tests) | v25.2.1, v26.7.0 |
@@ -104,6 +104,8 @@ access stays `ctx.remote.<namespace>`), and the runtime still normalizes the dot
 therefore injects both `remote:dshUsage` and the legacy `remote.dshUsage`, and whichever resolves first binds the
 namespace. The live check ran on a `0.4.0-rc.1` Web host: the plugin activated, the sidebar card rendered real session data, clicking it opened the dashboard, and the browser → Host Remote calls were recorded in `calls.json`. `engines.dsh` now includes `^0.4.0-rc.1`.
 
+For `0.4.0-rc.2` the check ran the same way. [`scripts/dsh-compat.mjs`](scripts/dsh-compat.mjs) passes against that release's own session encoders and `tokenUsage` projection, and its compatibility preflight admits the declared `^0.4.0-rc.1` range (which already covers every 0.4.0 prerelease). Comparing the shipped sources with `0.4.0-rc.1`, only the sidebar/layout Windows titlebar CSS and unrelated chat, conversation, sidebar-right and file-operation packages changed; the slot contracts this plugin registers into (`sidebar.footer.action` still `{ wide }` with `id` + `order`, `plugins.bundle.config`, `main`), `layout.selectPanel`, the locale service, the `ctx.remote.$mount` validation and the Typert registry are unchanged. The live check ran on the development machine's DSH Desktop `0.4.0-rc.2`, which loaded the installed `0.1.10` plugin: `boot.json` records the activation and `calls.json` records the browser → Host usage calls served by the card. No plugin code needed to change.
+
 DSH's compatibility preflight reads the plugin manifest before the row mounts. When `engines.dsh` is present it judges
 by that alone — an absent peer range is not a free pass — and a range that does not admit the running host disables the
 row (`Plugin … is incompatible with dsh …`) until an exact-version exemption is granted. `engines.dsh` is therefore
@@ -112,7 +114,7 @@ no `@deepseek-ai/dsh*` peer dependency.
 
 **Versions other than the table above are untested.** Earlier DSH builds may lack the `plugins.bundle.config` slot and
 the `configEditor` service this plugin uses (without them there is no config card, and configuration can only be edited
-by hand in the profile patch); builds newer than `0.4.0-rc.1` have not been verified yet.
+by hand in the profile patch); builds newer than `0.4.0-rc.2` have not been verified yet.
 
 ## What it writes to disk
 

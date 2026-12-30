@@ -68,11 +68,11 @@ ci-dessus. La page du plugin dans le gestionnaire de plugins porte les plages de
 
 ## Compatibilité et environnement testé
 
-**Entièrement vérifié sur DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1 et 0.4.0-rc.1 ; contrôlé pour compatibilité avec 0.2.0-rc.1.**
+**Entièrement vérifié sur DSH Desktop 0.1.7-rc.2, 0.2.0-rc.2, 0.2.1-rc.2, 0.3.0-rc.1, 0.4.0-rc.1 et 0.4.0-rc.2 ; contrôlé pour compatibilité avec 0.2.0-rc.1.**
 
 | Élément | Environnement testé |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1` et `0.4.0-rc.1` (vérification complète), `0.2.0-rc.1` (contrôle de compatibilité) |
+| DSH | Desktop `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.1-rc.2`, `0.3.0-rc.1`, `0.4.0-rc.1` et `0.4.0-rc.2` (vérification complète), `0.2.0-rc.1` (contrôle de compatibilité) |
 | Environnement d'exécution embarqué | Electron 44 / Chromium 152 / Node 24.18.1 (transformer le siège en colonne nécessite `:has()`, Chrome 105+ ; le thème des palettes nécessite `light-dark()`, Chrome 123+) |
 | Système d'exploitation | Windows 11 Pro, build 26200, AMD64 |
 | Node (utilisé pour lancer les tests) | v25.2.1, v26.7.0 |
@@ -113,6 +113,8 @@ registre Typert. Ce qui a changé, c'est Cordis : les clés de service associée
 la forme pointée. Le client injecte donc à la fois `remote:dshUsage` et l'ancien `remote.dshUsage` ; la première clé qui se
 résout lie l'espace de noms. L'exécution en direct sur un hôte Web `0.4.0-rc.1` a activé le plugin, affiché de vraies données de session sur la carte de la barre latérale, ouvert le tableau de bord au clic et consigné les appels Remote navigateur → Host dans `calls.json`. `engines.dsh` inclut maintenant `^0.4.0-rc.1`.
 
+Pour `0.4.0-rc.2`, le contrôle s'est déroulé de la même manière. [`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) réussit contre les encodeurs de session et la projection `tokenUsage` propres à cette version, et son pré-vol de compatibilité admet la plage déclarée `^0.4.0-rc.1` (qui couvre déjà toutes les préversions 0.4.0). En comparant les sources livrées avec `0.4.0-rc.1`, seuls le CSS de la barre de titre Windows de la barre latérale/du layout et des paquets sans rapport (chat, conversation, sidebar-right, opérations de fichiers) ont changé ; les contrats de slot dans lesquels ce plugin s'enregistre (`sidebar.footer.action`, toujours `{ wide }` avec `id` + `order`, `plugins.bundle.config`, `main`), `layout.selectPanel`, le service de locale, la validation de `ctx.remote.$mount` et le registre Typert sont inchangés. Le contrôle en direct a tourné sur le DSH Desktop `0.4.0-rc.2` de la machine de développement, qui a chargé le plugin installé `0.1.10` : `boot.json` enregistre l'activation et `calls.json` les appels navigateur → Host émis par la carte. Aucun code du plugin n'a eu besoin de changer.
+
 Le contrôle de compatibilité préalable de DSH lit le manifeste du plugin avant que la ligne ne soit montée. Lorsque
 `engines.dsh` est présent, il juge sur cette seule base — une plage peer absente n'est pas un laissez-passer — et une plage
 qui n'admet pas l'hôte en cours désactive la ligne (`Plugin … is incompatible with dsh …`) jusqu'à ce qu'une exemption de
@@ -122,7 +124,7 @@ les hôtes sur lesquels ce plugin a été vérifié. Il ne déclare toujours auc
 **Les versions autres que celles du tableau ci-dessus ne sont pas testées.** Les builds DSH plus anciens peuvent manquer
 le slot `plugins.bundle.config` et le service `configEditor` que ce plugin utilise (sans eux il n'y a pas de carte de
 configuration, et la configuration ne peut être modifiée qu'à la main dans le patch du profile) ; les builds plus
-récents que `0.4.0-rc.1` n'ont pas encore été vérifiés.
+récents que `0.4.0-rc.2` n'ont pas encore été vérifiés.
 
 ## Ce qu'il écrit sur le disque
 
