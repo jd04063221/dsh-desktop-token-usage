@@ -21,7 +21,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   der Zeitachse von links nach rechts —, was keine der zehn ausgelieferten Sprachen erfordert. Siehe
   [das Design](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.10a] - 2026-12-30
+## [0.1.20261230] - 2026-12-30
 
 ### Behoben
 
@@ -41,7 +41,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Die Plugin-Manager-Metadaten und Kompatibilitätsdokumente in allen zehn Sprachen** führen `0.4.0-rc.2` jetzt unter
   den verifizierten Hosts.
-- **Version `0.1.10a`**: Diese reine Anpassungsversion erhöht den Buchstaben-Suffix gemäß der Release-Regel.
+- **Version `0.1.20261230`**: Reine Anpassungsversionen verwenden jetzt das Veröffentlichungsdatum als Patch-Version (`0.1.YYYYMMDD`); Major/Minor ändern sich nur bei einem großen Feature-Update.
 
 ## [0.1.10] - 2026-12-27
 

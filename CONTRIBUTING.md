@@ -50,13 +50,13 @@ in the PR.
 
 ## Versioning (matches the maintainer local workflow)
 
-- **Adaptation releases without a major feature keep the numeric version and continue the letter suffix**
-  `a`, `b`, `c`, …: `0.1.9a` → `0.1.9b` → `0.1.9c`. A new DSH compatibility update, a dependency bump
-  or a small fix is such an adaptation release.
-- **A major feature update bumps the numeric version** (`0.1.10`, `0.2.0`, …). Adaptation releases after
-  that restart the letter sequence (`0.1.10a`, `0.1.10b`, …).
-- Letter-suffixed versions are repository/local markers, not npm versions: npm only accepts three-part
-  semver. A publishable npm release therefore uses a numeric `X.Y.Z` version, which carries the
-  accumulated changes when the next feature release is cut.
+- **Adaptation releases without a major feature use the release date as the patch version**: `0.1.YYYYMMDD`
+  (for example `0.1.20261230`). A new DSH compatibility update, a dependency bump or a small fix is such an
+  adaptation release; the major/minor version stays unchanged.
+- **A major feature update bumps the major or minor version** (`0.2.0`, `1.0.0`, …). Adaptation releases after
+  that continue with the same `X.Y` and the release date as patch (`0.2.20270105`, …).
+- Date versions are valid three-part semver and publish normally to `latest`, with no `--tag` or letter suffix.
+  A second release on the same day can use `0.1.YYYYMMDD-1` (prerelease, needs `--tag`) or put the time into the
+  patch (`0.1.YYYYMMDDHHmm`, still three-part numeric).
 - The CHANGELOG section is titled with the target version, dated on push day.
-  `node scripts/prepare-release.mjs <version>` automates this and accepts an optional single trailing letter.
+  `node scripts/prepare-release.mjs <version>` automates this.
