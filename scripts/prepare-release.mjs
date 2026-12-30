@@ -30,8 +30,8 @@ const root = path.dirname(here);
 
 const version = process.argv[2] === '--check' ? process.argv[3] : process.argv[2];
 const checkOnly = process.argv.includes('--check');
-if (!version || !/^[0-9]+[.][0-9]+[.][0-9]+[a-z]?$/.test(version)) {
-  console.error('usage: node scripts/prepare-release.mjs <version> [--check]   (e.g. 0.1.7 or 0.1.9b)');
+if (!version || !/^[0-9]+[.][0-9]+[.][0-9]+$/.test(version)) {
+  console.error('usage: node scripts/prepare-release.mjs <version> [--check]   (e.g. 0.1.20261230)');
   process.exit(2);
 }
 const today = new Date().toISOString().slice(0, 10);

@@ -221,7 +221,7 @@ test('the documents keep the structure and versions of the English truth', () =>
   // section is translated, so it is normalized before comparing.
   const versions = (body) =>
     (body.match(/^## \[([^\]]+)\]/gm) ?? [])
-      .map((line) => (/^## \[\d+\.\d+\.\d+[a-z]?\]/.test(line) ? line : '## [unreleased]'))
+      .map((line) => (/^## \[\d+\.\d+\.\d+\]/.test(line) ? line : '## [unreleased]'))
       .join('|')
   // Line 3 is the language switcher, whose links necessarily differ per file, so
   // every comparison below starts after it.

@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the time axis left-to-right — which none of the ten shipped languages require. See
   [the design](docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.10a] - 2026-12-30
+## [0.1.20261230] - 2026-12-30
 
 ### Fixed
 
@@ -40,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **The plugin-manager metadata and compatibility docs in all ten languages** now list `0.4.0-rc.2` among the
   verified hosts.
-- **Version `0.1.10a`**: this adaptation-only release advances the letter suffix under the release rule.
+- **Version `0.1.20261230`**: adaptation-only releases now use the release date as the patch version (`0.1.YYYYMMDD`); the major/minor version only changes for a major feature update.
 
 ## [0.1.10] - 2026-12-27
 

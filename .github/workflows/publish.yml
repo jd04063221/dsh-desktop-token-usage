@@ -81,13 +81,13 @@ jobs:
           fi
           echo "tag $GITHUB_REF_NAME matches package version $version"
 
-      # Adaptation releases use letter-suffixed versions (`0.1.9b`) that npm rejects:
-      # they are local/repository markers, and only a numeric X.Y.Z version may be published.
-      - name: Refuse a letter-suffixed adaptation version
+      # Release versions must be three-part numeric semver (`0.1.20261230`); npm rejects
+      # letter-suffixed or four-part versions.
+      - name: Refuse a non-three-part numeric version
         run: |
           version=$(node -p "require('./package.json').version")
           if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::refusing to publish $version: letter-suffixed adaptation versions are local markers, bump to a numeric X.Y.Z release first"
+            echo "::error::refusing to publish $version: only three-part numeric versions (e.g. 0.1.20261230) may be published to npm"
             exit 1
           fi
 

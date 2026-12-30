@@ -21,7 +21,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
   ejes, con el eje temporal de izquierda a derecha—, que ninguno de los diez idiomas incluidos requiere. Consulte
   [el diseño](../docs/superpowers/specs/2026-10-01-i18n-design.md).
 
-## [0.1.10a] - 2026-12-30
+## [0.1.20261230] - 2026-12-30
 
 ### Corregido
 
@@ -40,7 +40,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
 
 - **Los metadatos del gestor de plugins y la documentación de compatibilidad en los diez idiomas** incluyen ahora
   `0.4.0-rc.2` entre los hosts verificados.
-- **Versión `0.1.10a`**: esta versión solo de adaptación avanza el sufijo alfabético según la regla de release.
+- **Versión `0.1.20261230`**: las versiones solo de adaptación usan ahora la fecha de publicación como versión de parche (`0.1.YYYYMMDD`); la versión mayor/menor solo cambia con una actualización grande de funcionalidades.
 
 ## [0.1.10] - 2026-12-27
 
