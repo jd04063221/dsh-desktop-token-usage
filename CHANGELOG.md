@@ -21,6 +21,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the time axis left-to-right — which none of the ten shipped languages require. See
   [the design](docs/superpowers/specs/2026-10-01-i18n-design.md).
 
+## [0.1.10a] - 2026-12-30
+
+### Fixed
+
+- **Dependency update**: `@deepseek-ai/schemastery` 3.20.1 → 3.21.0 and `@deepseek-ai/cosmokit` 1.10.1 → 1.11.0
+  (PR #13); only the lockfile changes, the plugin source is untouched.
+
+### Added
+
+- **DSH 0.4.0-rc.2, verified**: `scripts/dsh-compat.mjs` run against that release's own session encoders and
+  `tokenUsage` projection (VERDICT PASS), its compatibility preflight admits the declared `^0.4.0-rc.1` range
+  (which already covers every 0.4.0 prerelease), and the slot contracts this plugin registers into are unchanged
+  from 0.4.0-rc.1. The live desktop host on 0.4.0-rc.2 activated the installed 0.1.10 plugin and recorded the
+  card's browser → Host usage calls; no plugin code needed to change.
+
+### Changed
+
+- **The plugin-manager metadata and compatibility docs in all ten languages** now list `0.4.0-rc.2` among the
+  verified hosts.
+- **Version `0.1.10a`**: this adaptation-only release advances the letter suffix under the release rule.
+
 ## [0.1.10] - 2026-12-27
 
 ### Fixed

@@ -59,11 +59,11 @@
 
 ## 兼容性與測試環境
 
-**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1 與 0.4.0-rc.1 上完整驗證，並核對了與 0.2.0-rc.1 的相容性。**
+**已在 DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1、0.4.0-rc.1 與 0.4.0-rc.2 上完整驗證，並核對了與 0.2.0-rc.1 的相容性。**
 
 | 項目 | 測試環境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2`、`0.3.0-rc.1` 與 `0.4.0-rc.1`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2`、`0.3.0-rc.1`、`0.4.0-rc.1` 與 `0.4.0-rc.2`（完整驗證）、`0.2.0-rc.1`（相容性核對） |
 | 內置運行時 | Electron 44 / Chromium 152 / Node 24.18.1（把席位改成縱向列需要 `:has()`，Chrome 105+；配色主題需要 `light-dark()`，Chrome 123+） |
 | 作業系統 | Windows 11 Pro, build 26200, AMD64 |
 | Node（用來執行測試） | v25.2.1, v26.7.0 |
@@ -88,13 +88,15 @@
 
 針對 `0.4.0-rc.1` 的核對同樣是拿該版本自己的套件跑的：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) 用它自己的編碼器寫出工作階段日誌，再用 `tokenUsage` 投影折疊（VERDICT PASS）。本插件註冊進的槽位契約——`sidebar.footer.action`（仍是 `{ wide }`、`id` + `order`）、`plugins.bundle.config` 與 `main`——在該版本的槽位目錄中沒有改變，`layout.selectPanel`、locale 服務的 `register(namespace, dictionaries)`、`ctx.remote.$mount` 的貢獻校驗與 Typert 註冊表也保持不變。改變的是 Cordis：關聯服務鍵改用 `:` 而不是 `.`（`remote:<namespace>`，屬性訪問仍是 `ctx.remote.<namespace>`），運行時仍會靜默正規化帶點的寫法。因此客戶端同時注入 `remote:dshUsage` 與舊的 `remote.dshUsage`，哪個先解析成功就由哪個綁定命名空間。實機驗證在 `0.4.0-rc.1` 的 Web Host 上完成：插件成功啟用，側邊欄卡片渲染出真實的工作階段數據，點擊後打開看板，瀏覽器 → Host 的 Remote 調用記錄在 `calls.json` 中。`engines.dsh` 現已包含 `^0.4.0-rc.1`。
 
+針對 `0.4.0-rc.2` 的核對同樣進行：[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) 用該版本自己的編碼器與 `tokenUsage` 投影運行（VERDICT PASS），其相容性預檢接受已聲明的 `^0.4.0-rc.1` 範圍（該範圍已覆蓋 0.4.0 的所有預發佈版）。與 `0.4.0-rc.1` 的發佈源碼相比，只有側欄/佈局的 Windows 標題欄 CSS 以及無關的 chat、conversation、sidebar-right 與檔案操作套件有改動；本插件註冊的槽位契約（`sidebar.footer.action` 仍是 `{ wide }`、`id` + `order`，以及 `plugins.bundle.config`、`main`）、`layout.selectPanel`、locale 服務、`ctx.remote.$mount` 校驗與 Typert 註冊表均未改變。實機核對在開發機的 DSH Desktop `0.4.0-rc.2` 上完成：已載入安裝的 `0.1.10` 插件，`boot.json` 記錄了啟用，`calls.json` 記錄了卡片發出的瀏覽器 → Host 用量調用。插件代碼無需改動。
+
 DSH 的相容性預檢會在該行掛載之前讀取插件清單。只要 `engines.dsh` 存在，它就只憑這一個字段判斷——沒有聲明 peer
 範圍並不等於放行——範圍不接納當前運行的 Host 時，該行會被禁用（`Plugin … is incompatible with dsh …`），
 直到授予精確版本的豁免。因此 `engines.dsh` 聲明為 `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1`：
 正好是本插件驗證過的 Host。它仍然沒有聲明任何 `@deepseek-ai/dsh*` peer dependency。
 
 **上表以外的版本未經測試。** 更早的 DSH 版本可能缺少本插件用到的 `plugins.bundle.config` 槽位與 `configEditor`
-服務（沒有它們就沒有配置卡，配置只能手動編輯 profile patch）；比 `0.4.0-rc.1` 更新的版本尚未驗證。
+服務（沒有它們就沒有配置卡，配置只能手動編輯 profile patch）；比 `0.4.0-rc.2` 更新的版本尚未驗證。
 
 ## 寫入磁盤的內容
 

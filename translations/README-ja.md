@@ -38,11 +38,11 @@ DSH（DeepSeek Harness）向けの**完全オフライン**のToken使用量統�
 サイドバー下部のカードは2つの設定ウィンドウを表示し、クリックすると上のダッシュボードが開きます。プラグインマネージャーでのプラグインのページには、ウィンドウの時間範囲、集計単位、パレットが備わっています。
 ## 互換性とテスト環境
 
-**DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1、0.4.0-rc.1 で完全検証済み、0.2.0-rc.1 で互換性を確認済み。**
+**DSH Desktop 0.1.7-rc.2、0.2.0-rc.2、0.2.1-rc.2、0.3.0-rc.1、0.4.0-rc.1、0.4.0-rc.2 で完全検証済み、0.2.0-rc.1 で互換性を確認済み。**
 
 | 項目 | テスト環境 |
 |---|---|
-| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2`、`0.3.0-rc.1`、`0.4.0-rc.1`（完全検証）、`0.2.0-rc.1`（互換性確認） |
+| DSH | Desktop `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.1-rc.2`、`0.3.0-rc.1`、`0.4.0-rc.1`、`0.4.0-rc.2`（完全検証）、`0.2.0-rc.1`（互換性確認） |
 | 同梱ランタイム | Electron 44 / Chromium 152 / Node 24.18.1（座席を列にするには `:has()` が必要（Chrome 105+）。パレットのテーマ付けには `light-dark()` が必要（Chrome 123+）） |
 | オペレーティングシステム | Windows 11 Pro, build 26200, AMD64 |
 | Node（テスト実行用） | v25.2.1, v26.7.0 |
@@ -55,9 +55,11 @@ DSH（DeepSeek Harness）向けの**完全オフライン**のToken使用量統�
 
 `0.4.0-rc.1` に対する確認も同じ方法で行いました。[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) がそのバージョンのエンコーダでセッションログを書き、`tokenUsage` プロジェクションで畳み込みます（VERDICT PASS）。このプラグインが登録するスロット契約 — `sidebar.footer.action`（引き続き `{ wide }`、`id` + `order`）、`plugins.bundle.config`、`main` — はそのバージョンのスロットカタログでも変わっておらず、`layout.selectPanel`、ロケールサービスの `register(namespace, dictionaries)`、`ctx.remote.$mount` のコントリビューション検証、Typert レジストリも同様です。変わったのは Cordis です：関連サービスのキーは `.` ではなく `:` を使うようになり（`remote:<namespace>`、プロパティアクセスは `ctx.remote.<namespace>` のまま）、ランタイムは依然としてドット形式を黙って正規化します。そのためクライアントは `remote:dshUsage` と旧来の `remote.dshUsage` の両方を inject し、先に解決したキーが名前空間をバインドします。`0.4.0-rc.1` の Web Host での実機確認では、プラグインが有効化され、サイドバーカードに実際のセッションデータが表示され、クリックでダッシュボードが開き、ブラウザ → Host の Remote 呼び出しが `calls.json` に記録されました。`engines.dsh` は `^0.4.0-rc.1` を含むようになりました。
 
+`0.4.0-rc.2` に対する確認も同じ方法で行いました。[`scripts/dsh-compat.mjs`](../scripts/dsh-compat.mjs) はそのバージョン自身のセッションエンコーダと `tokenUsage` プロジェクションに対して PASS し、互換性プリフライトも宣言済みの `^0.4.0-rc.1` レンジ（すでに 0.4.0 のすべてのプレリリースをカバー）を受理します。`0.4.0-rc.1` の出荷ソースと比較すると、変わったのはサイドバー/レイアウトの Windows タイトルバー CSS と無関係な chat・conversation・sidebar-right・ファイル操作パッケージだけで、このプラグインが登録するスロット契約（`sidebar.footer.action` は引き続き `{ wide }`、`id` + `order`。`plugins.bundle.config`、`main`）、`layout.selectPanel`、ロケールサービス、`ctx.remote.$mount` の検証、Typert レジストリは変わっていません。実機確認は開発機の DSH Desktop `0.4.0-rc.2` で行い、インストール済みの `0.1.10` プラグインが読み込まれました：`boot.json` にアクティベーションが、`calls.json` にカードが発行したブラウザ → Host の使用量呼び出しが記録されています。プラグインのコード変更は不要でした。
+
 DSH の互換性プリフライトは、行がマウントされる前にプラグインマニフェストを読みます。`engines.dsh` があればそれだけで判断し — peer レンジがないからといって素通りにはならず — 実行中の Host を許容しないレンジは、正確なバージョンの適用除外が与えられるまでその行を無効化します（`Plugin … is incompatible with dsh …`）。そのため `engines.dsh` は `^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1` と宣言しています：これはこのプラグインが検証した Host そのものです。`@deepseek-ai/dsh*` の peer dependency は引き続き宣言していません。
 
-**上表以外のバージョンは未テストです。** より古い DSH ビルドには、このプラグインが使う `plugins.bundle.config` スロットと `configEditor` サービスがない可能性があります（それらがなければ設定カードはなく、設定は profile patch を手で編集するしかありません）。`0.4.0-rc.1` より新しいビルドはまだ検証されていません。
+**上表以外のバージョンは未テストです。** より古い DSH ビルドには、このプラグインが使う `plugins.bundle.config` スロットと `configEditor` サービスがない可能性があります（それらがなければ設定カードはなく、設定は profile patch を手で編集するしかありません）。`0.4.0-rc.2` より新しいビルドはまだ検証されていません。
 
 ## ディスクに書き込むもの
 
